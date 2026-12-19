@@ -6,7 +6,8 @@
 <title>Prep · KAIST BIM Shanghai Field Trip Hub</title>
 <meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23ffffff%27 stroke=%27%231a2c5c%27 stroke-width=%274%27/%3E%3Ccircle cx=%2750%27 cy=%2730%27 r=%277%27 fill=%27%231a2c5c%27/%3E%3Ccircle cx=%2728%27 cy=%2770%27 r=%277%27 fill=%27%234863b5%27/%3E%3Ccircle cx=%2772%27 cy=%2770%27 r=%277%27 fill=%27%234863b5%27/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-page="prep">
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -27,103 +28,79 @@
 
 <main id="main" class="container">
   <div class="page-head">
-    <div class="kicker">BEFORE WE GO</div>
-    <h1>Prep</h1>
-    <p class="page-head__desc">출국 전 체크리스트와 중국 현지 세팅(앱, 결제, 통신, 이동, 팁)을 모아둔 페이지입니다.</p>
+    <div class="kicker">출국 준비</div>
+    <h1>준비하고, 현지에서 꺼내 보기</h1>
+    <p class="page-head__desc">출국 전에 할 일과 상하이에서 바로 쓰는 사용법을 나눠 두었어요.</p>
   </div>
 
-  <div class="manifest-title" style="margin-top:0;"><span class="manifest-title__num">01</span>출국 전 체크리스트<span class="manifest-title__line"></span></div>
-  <div class="card" id="checklist-root"></div>
+  <!-- v0.14 — 출국 전 준비 / 현지 실전 사용 구분 -->
+  <div class="prep-tabs" role="tablist" aria-label="준비 단계">
+    <button class="prep-tab is-active" type="button" role="tab" id="tab-before" aria-controls="panel-before" aria-selected="true" data-prep-tab="before">출국 전 준비</button>
+    <button class="prep-tab" type="button" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="false" data-prep-tab="local">현지에서 쓰기</button>
+  </div>
 
-  <!-- v0.11.9 신규 — 무비자 · 입국신고서 (v0.11.10: 숙소 정보는 MY TRIP 안내로 대체) -->
-  <details class="details-box details-box--category" id="prep-entry">
-    <summary><span class="manifest-title__num">02</span>입국 준비<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <div id="entry-root"></div>
-    </div>
-  </details>
+  <section id="panel-before" class="prep-panel" role="tabpanel" aria-labelledby="tab-before">
+    <h2 class="prep-h2">출국 전 체크리스트</h2>
+    <div class="card" id="checklist-root"></div>
 
-  <details class="details-box details-box--category" id="prep-apps">
-    <summary><span class="manifest-title__num">03</span>필수 앱<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <p class="text-muted" id="essential-apps-note" style="margin-bottom:12px; font-size:.86rem;"></p>
-      <div class="grid grid--3" id="essential-apps-root"></div>
-      <p class="prep-src" style="margin-top:10px;">앱 아이콘은 각 회사의 상표이며, 어떤 앱인지 알아보기 쉽도록 App Store에 등록된 공식 아이콘을 표시했습니다.</p>
-      <details class="details-box" style="margin-top:14px;">
-        <summary>선택 앱 더보기</summary>
-        <div class="grid grid--3" id="optional-apps-root" style="margin-top:12px;"></div>
-      </details>
-    </div>
-  </details>
+    <details class="details-box details-box--category" id="prep-entry">
+      <summary>입국 준비 <span class="prep-sum-sub">무비자 · 입국신고서</span></summary>
+      <div class="details-box__body"><div id="entry-root"></div></div>
+    </details>
 
-  <details class="details-box details-box--category" id="prep-payment">
-    <summary><span class="manifest-title__num">04</span>결제<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <div id="payment-primary-root"></div>
-      <div id="payment-setup-root" style="margin-top:12px;"></div>
-      <details class="details-box" style="margin-top:10px;">
-        <summary>백업 결제 방법 보기</summary>
-        <div id="payment-backup-root" style="margin-top:12px;"></div>
-      </details>
-    </div>
-  </details>
+    <details class="details-box details-box--category" id="prep-apps">
+      <summary>앱 설치 <span class="prep-sum-sub">Alipay · WeChat · Amap</span></summary>
+      <div class="details-box__body">
+        <p class="text-muted" id="essential-apps-note" style="margin-bottom:12px;"></p>
+        <div class="grid grid--3" id="essential-apps-root"></div>
+        <details class="details-box" style="margin-top:14px;">
+          <summary>선택 앱 더 보기</summary>
+          <div class="grid grid--3" id="optional-apps-root" style="margin-top:12px;"></div>
+        </details>
+        <p class="prep-src">앱 아이콘은 각 회사의 상표이며, 알아보기 쉽도록 App Store에 등록된 공식 아이콘을 표시했습니다.</p>
+      </div>
+    </details>
 
-  <details class="details-box details-box--category" id="prep-connectivity">
-    <summary><span class="manifest-title__num">05</span>통신<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <div id="connectivity-root"></div>
-      <div class="grid grid--2" id="connectivity-points-root" style="margin-top:12px;"></div>
-      <details class="details-box" style="margin-top:10px;">
-        <summary>참고 — eSIM 추천 링크</summary>
-        <div id="connectivity-reference-root" style="margin-top:12px;"></div>
-      </details>
-    </div>
-  </details>
+    <details class="details-box details-box--category" id="prep-payment">
+      <summary>결제 카드 등록 <span class="prep-sum-sub">수수료 · 백업 결제</span></summary>
+      <div class="details-box__body">
+        <div id="payment-primary-root"></div>
+        <div id="payment-setup-root" style="margin-top:12px;"></div>
+      </div>
+    </details>
 
-  <!-- v0.11.9 신규 — 공항 → 숙소 (PVG / SHA) · v0.11.10: 실제 숙소 목적지 · 상세 경로 제거, 일반 교통 안내만 -->
-  <details class="details-box details-box--category" id="prep-airport">
-    <summary><span class="manifest-title__num">06</span>공항 → 숙소<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <div id="airport-root"></div>
-    </div>
-  </details>
+    <details class="details-box details-box--category" id="prep-connectivity">
+      <summary>통신 준비 <span class="prep-sum-sub">로밍 · eSIM</span></summary>
+      <div class="details-box__body">
+        <div id="connectivity-root"></div>
+        <div class="grid grid--2" id="connectivity-points-root" style="margin-top:12px;"></div>
+        <details class="details-box" style="margin-top:10px;">
+          <summary>참고 — eSIM 추천 링크</summary>
+          <div id="connectivity-reference-root" style="margin-top:12px;"></div>
+        </details>
+      </div>
+    </details>
 
-  <!-- v0.11.9 — 기존 "06 현지 여행 팁" 안의 이동 카드(지하철 · 택시 · 시티투어)를 별도 섹션으로 옮기고 사용 단계를 붙였습니다. -->
-  <details class="details-box details-box--category" id="prep-getting-around">
-    <summary><span class="manifest-title__num">07</span>지하철 · 택시 타는 법<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <p class="text-muted" id="getting-around-note" style="margin-bottom:12px; font-size:.86rem;"></p>
-      <div class="grid grid--2" id="getting-around-root"></div>
-    </div>
-  </details>
+    <details class="details-box details-box--category" id="prep-packing">
+      <summary>짐 · 보조배터리 · 현금</summary>
+      <div class="details-box__body">
+        <div id="powerbank-root"></div>
+        <div class="grid grid--2" id="packing-root" style="margin-top:12px;"></div>
+        <div id="emergency-cash-root" style="margin-top:12px;"></div>
+      </div>
+    </details>
 
-  <details class="details-box details-box--category" id="prep-packing">
-    <summary><span class="manifest-title__num">08</span>짐 · 보조배터리 · 현금<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <div id="powerbank-root"></div>
-      <div class="grid grid--2" id="packing-root" style="margin-top:12px;"></div>
-      <div id="emergency-cash-root" style="margin-top:12px;"></div>
-    </div>
-  </details>
+    <button class="btn prep-goto-local" type="button" data-prep-tab="local">현지에서 쓰는 사용법 보기 →</button>
+  </section>
 
-  <details class="details-box details-box--category" id="prep-tips">
-    <summary><span class="manifest-title__num">09</span>현지 방문 팁<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <div class="prep-tip-groups" id="local-tips-root"></div>
-    </div>
-  </details>
-
-  <!-- v0.13.1 신규 — 배달 · 지도 · 예약 · 정산 (여행자 후기 기반 실전 팁) -->
-  <details class="details-box details-box--category" id="prep-app-tips">
-    <summary><span class="manifest-title__num">10</span>앱 실전 팁 · 배달 · 지도 · 예약 · 정산<span class="manifest-title__line"></span></summary>
-    <div class="details-box__body">
-      <p class="text-muted" style="margin-bottom:12px; font-size:.86rem;">여행자들이 공유한 후기 중 자주 나온 팁을 모았습니다. 앱 화면과 메뉴 이름은 버전에 따라 다를 수 있습니다.</p>
-      <div class="grid grid--2" id="app-tips-root"></div>
-    </div>
-  </details>
+  <section id="panel-local" class="prep-panel" role="tabpanel" aria-labelledby="tab-local" hidden>
+    <h2 class="prep-h2">무엇을 하려고 하나요?</h2>
+    <div class="tool-grid" id="tool-grid" role="list"></div>
+    <div id="tool-panels"></div>
+  </section>
 </main>
 
-<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.13.1 · PREP</footer>
+<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.14.0 · 출국 준비</footer>
 <nav class="bottom-nav" data-bottom-nav aria-label="주요 메뉴 (모바일)"></nav>
 
 <script src="js/config.js"></script>
@@ -164,7 +141,7 @@
     const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
 
     root.innerHTML = `
-      <p class="text-muted" style="margin-bottom:10px; font-size:.86rem;">${PREP.beforeYouFly.intro}</p>
+      <p class="text-muted" style="margin-bottom:10px; font-size:.9375rem;">${PREP.beforeYouFly.intro}</p>
       <div class="prep-progress">
         <div class="progress-track" style="flex:1;"><div class="progress-fill" style="width:${pct}%"></div></div>
         <span class="prep-progress__text">${doneCount} / ${items.length} 완료</span>
@@ -178,7 +155,7 @@
           ${prepStatusBadge(it.status)}
         </div>`;
       }).join("")}
-      <p class="text-faint mono" style="margin-top:12px; font-size:.72rem;">체크 상태는 이 브라우저에만 저장됩니다 (다른 사람·다른 기기와 공유되지 않습니다).</p>
+      <p class="text-faint mono" style="margin-top:12px; font-size:.75rem;">체크 상태는 이 브라우저에만 저장됩니다 (다른 사람·다른 기기와 공유되지 않습니다).</p>
     `;
 
     root.querySelectorAll("[data-check]").forEach((btn) => {
@@ -201,12 +178,12 @@
             <span class="prep-app__icon" data-initial="${prepAttr((app.name || "?").charAt(0))}" aria-hidden="true">${app.icon ? `<img src="${prepAttr(app.icon)}" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
             <div class="prep-app__names">
               <div style="font-weight:800;">${app.name}</div>
-              <div class="text-faint mono" style="font-size:.76rem;">${app.name_zh || ""}</div>
+              <div class="text-faint mono" style="font-size:.8125rem;">${app.name_zh || ""}</div>
             </div>
           </div>
           ${prepStatusBadge(app.status)}
         </div>
-        <ul style="margin:0; padding-left:18px; color:var(--ink-dim); font-size:.86rem;">
+        <ul style="margin:0; padding-left:18px; color:var(--ink-dim); font-size:.9375rem;">
           ${(app.purpose || []).map((p) => `<li>${p}</li>`).join("")}
         </ul>
       </div>
@@ -233,10 +210,10 @@
           <div style="font-weight:800;">${b.title}</div>
           ${prepStatusBadge(b.status)}
         </div>
-        <ol style="margin:0 0 10px; padding-left:18px; color:var(--ink-dim); font-size:.86rem;">
+        <ol style="margin:0 0 10px; padding-left:18px; color:var(--ink-dim); font-size:.9375rem;">
           ${b.steps.map((s) => `<li>${s}</li>`).join("")}
         </ol>
-        <p class="text-faint" style="margin-bottom:0; font-size:.82rem;">${b.note}</p>
+        <p class="text-faint" style="margin-bottom:0; font-size:.875rem;">${b.note}</p>
         ${b.source ? prepSourceHtml(b.source, b.checked) : ""}
       </div>
     `).join("");
@@ -273,7 +250,7 @@
           ${prepStatusBadge(pb.status)}
         </div>
         <p class="text-muted" style="margin-bottom:8px;">${pb.note}</p>
-        <p class="text-faint" style="margin-bottom:0; font-size:.82rem;">${pb.caution}</p>
+        <p class="text-faint" style="margin-bottom:0; font-size:.875rem;">${pb.caution}</p>
       </div>
     `;
   }
@@ -287,7 +264,7 @@
           ${prepStatusBadge(item.status)}
         </div>
         ${item.steps ? `<ol class="prep-steps">${item.steps.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
-        <p class="text-muted" style="margin-bottom:0; font-size:.88rem;">${item.note}</p>
+        <p class="text-muted" style="margin-bottom:0; font-size:.9375rem;">${item.note}</p>
         ${item.caution ? `<p class="prep-caution">${item.caution}</p>` : ""}
         ${item.tips ? `<ul class="prep-mini-tips">${item.tips.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
       </div>
@@ -318,11 +295,11 @@
           <div style="font-weight:800;">${title}</div>
           ${prepStatusBadge("essential")}
         </div>
-        <p class="text-muted" style="font-size:.88rem; margin-bottom:10px;">${PREP.stayNotice}</p>
+        <p class="text-muted" style="font-size:.9375rem; margin-bottom:10px;">${PREP.stayNotice}</p>
         <div class="btn-row">
           <a class="btn btn--sm btn--primary" href="#" onclick="goToPrivatePortal(event)"><span>MY TRIP 로그인</span></a>
         </div>
-        ${extra ? `<p class="text-faint" style="font-size:.8rem; margin:10px 0 0;">${extra}</p>` : ""}
+        ${extra ? `<p class="text-faint" style="font-size:.875rem; margin:10px 0 0;">${extra}</p>` : ""}
       </div>`;
   }
 
@@ -344,12 +321,12 @@
           <div style="font-weight:800;">${ac.title}</div>
           ${prepStatusBadge(ac.status)}
         </div>
-        <p class="text-muted" style="font-size:.88rem; margin-bottom:10px;">${ac.lead}</p>
+        <p class="text-muted" style="font-size:.9375rem; margin-bottom:10px;">${ac.lead}</p>
         <div class="btn-row" style="margin-bottom:12px;">
           <a class="btn btn--sm btn--primary" href="${prepAttr(ac.url)}" target="_blank" rel="noopener noreferrer"><span>${ac.urlLabel} ↗</span></a>
         </div>
-        <p class="text-faint mono" style="font-size:.72rem; margin-bottom:12px; word-break:break-all;">${ac.url}</p>
-        <p class="text-muted" style="font-size:.86rem; margin-bottom:8px;">${ac.channels}</p>
+        <p class="text-faint mono" style="font-size:.75rem; margin-bottom:12px; word-break:break-all;">${ac.url}</p>
+        <p class="text-muted" style="font-size:.9375rem; margin-bottom:8px;">${ac.channels}</p>
         <ol class="prep-steps">${ac.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
         <p class="prep-caution prep-caution--info">${ac.mandatory}</p>
         ${prepSourceHtml(ac.source, ac.checked)}
@@ -370,7 +347,7 @@
             <ol class="prep-steps">${c.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
           </div>`).join("")}
       </div>
-      <p class="text-muted" style="font-size:.84rem; margin:10px 2px 12px;">${p.cardCheck}</p>
+      <p class="text-muted" style="font-size:.875rem; margin:10px 2px 12px;">${p.cardCheck}</p>
       <div class="card">
         <div class="prep-card__head" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
           <div style="font-weight:800;">${f.title}</div>
@@ -388,7 +365,7 @@
     document.getElementById("connectivity-points-root").innerHTML = (PREP.connectivity.points || []).map((pt) => `
       <div class="card">
         <div style="font-weight:800; margin-bottom:6px;">${pt.title}</div>
-        <p class="text-muted" style="margin-bottom:0; font-size:.88rem;">${pt.body}</p>
+        <p class="text-muted" style="margin-bottom:0; font-size:.9375rem;">${pt.body}</p>
       </div>`).join("");
   }
 
@@ -415,7 +392,7 @@
       <div class="notice notice--private" style="margin-top:0;">${a.note}</div>
       ${prepStayNoticeHtml("prep-hotel-zh", "숙소 목적지 · 이동 경로", "택시 · DiDi 목적지로 넣을 숙소 중국어 이름 · 주소도 MY TRIP에서 확인해 휴대폰 메모 · 캡처로 저장해 두세요.")}
       <p class="prep-caution" style="margin:12px 2px;">${a.ehailing}</p>
-      ${a.departure ? `<div class="card" style="margin-top:12px;"><div style="font-weight:800; margin-bottom:6px;">${a.departure.title}</div><p class="text-muted" style="margin-bottom:0; font-size:.88rem;">${a.departure.body}</p>${prepSourceHtml(a.departure.source)}</div>` : ""}
+      ${a.departure ? `<div class="card" style="margin-top:12px;"><div style="font-weight:800; margin-bottom:6px;">${a.departure.title}</div><p class="text-muted" style="margin-bottom:0; font-size:.9375rem;">${a.departure.body}</p>${prepSourceHtml(a.departure.source)}</div>` : ""}
       ${a.airports.map((ap, idx) => `
         <details class="details-box" style="margin-top:12px;" ${idx === 0 ? "open" : ""}>
           <summary>${ap.code} · ${ap.name} <span lang="zh-CN" class="text-faint" style="font-weight:600;">${ap.name_zh}</span></summary>
@@ -472,7 +449,7 @@
           <div style="font-weight:800;">${tip.title}</div>
           ${prepStatusBadge(tip.status)}
         </div>
-        <p class="text-muted" style="margin-bottom:0; font-size:.88rem;">${tip.note}</p>
+        <p class="text-muted" style="margin-bottom:0; font-size:.9375rem;">${tip.note}</p>
       </div>
     `;
   }
@@ -488,7 +465,7 @@
         </div>
         ${t.steps ? `<ol class="prep-steps">${t.steps.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
         ${t.phrase ? `<div class="prep-phrase"><p lang="zh-CN" class="prep-phrase__zh">${t.phrase.zh}</p><p class="prep-phrase__ko">${t.phrase.ko}</p>${prepCopyBtn(t.phrase.zh, "문구 복사")}</div>` : ""}
-        <p class="text-muted" style="margin-bottom:0; font-size:.86rem;">${t.note}</p>
+        <p class="text-muted" style="margin-bottom:0; font-size:.9375rem;">${t.note}</p>
         ${t.source ? prepSourceHtml(t.source, t.checked) : ""}
         ${posts ? `<p class="prep-src">여행자 후기: ${posts}</p>` : ""}
       </div>`;
@@ -498,39 +475,144 @@
     if (root) root.innerHTML = (PREP.appTips || []).map(appTipCardHtml).join("");
   }
 
+  // ======== v0.14 — 현지에서 쓰기: 기능별 메뉴 + 짧은 단계 안내 (출처 · 상세 조건은 펼치기) ========
+  const TOOL_ICONS = {
+    pay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>',
+    taxi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6h9L18 17"/><path d="M4 17v2.5M20 17v2.5"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/><path d="M10 8h4l.6 3"/></svg>',
+    metro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 14.5h.01M15.5 14.5h.01M8 21l2-4M16 21l-2-4"/></svg>',
+    delivery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M4 11h6l2 6M14 7h3l3.5 7.5"/><rect x="3" y="6" width="7" height="5" rx="1"/></svg>',
+    reserve: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>',
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
+    phrase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+    airport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l18-6-2-2-6 2-5-4-2 1 3 5-4 1.5-2-1.5-1 1 2 3z"/><path d="M3 21h18"/></svg>',
+    tips: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+  };
+  // 중국어 요청 문구 — 화면을 보여주거나 복사해서 메시지로 보낼 수 있는 짧은 표현
+  const LOCAL_PHRASES = [
+    { ko: "이 주소로 가 주세요.", zh: "请带我去这个地址。" },
+    { ko: "제 휴대폰 번호 끝 네 자리는 ____ 입니다. (DiDi 탑승 확인)", zh: "我的手机尾号是____。" },
+    { ko: "외국인이라 전화 받기가 어렵습니다. 지정된 장소에 놓아 주세요. 감사합니다! (배달 요청사항)", zh: "我是外国人，不方便接电话，请放在指定位置，谢谢！" },
+    { ko: "카드로 결제할 수 있나요?", zh: "可以刷卡吗？" },
+    { ko: "덜 맵게 해 주세요. / 맵지 않게 해 주세요.", zh: "少辣。/ 不要辣。" },
+    { ko: "얼음 넣어 주세요. / 얼음 빼 주세요.", zh: "加冰。/ 去冰。" },
+    { ko: "화장실은 어디인가요?", zh: "洗手间在哪里？" },
+    { ko: "몇 명인지 묻는다면: 네 명입니다.", zh: "四位。" },
+  ];
+  const TOOLS = [
+    { id: "pay", label: "결제" }, { id: "taxi", label: "택시" }, { id: "metro", label: "지하철" },
+    { id: "delivery", label: "배달" }, { id: "reserve", label: "식당 예약" }, { id: "map", label: "지도" },
+    { id: "phrase", label: "중국어 문구" }, { id: "airport", label: "공항 이동" }, { id: "tips", label: "현지 팁" },
+  ];
+  function stepsHtml(steps) { return `<ol class="tool-steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>`; }
+  function moreHtml(title, inner) { return inner ? `<details class="tool-more"><summary>${title}</summary><div class="tool-more__body">${inner}</div></details>` : ""; }
+  function postLinks(list) {
+    return (list || []).length ? `<p class="prep-src">여행자 후기: ${list.map((x) => `<a href="${prepAttr(x.url)}" target="_blank" rel="noopener noreferrer">${prepAttr(x.label)} ↗</a>`).join(" · ")}</p>` : "";
+  }
+  function appTip(id) { return (PREP.appTips || []).find((t) => t.id === id); }
+  function ga(id) { return (PREP.gettingAround || []).find((t) => t.id === id); }
+  function phraseBox(ph) { return `<div class="prep-phrase"><p lang="zh-CN" class="prep-phrase__zh">${ph.zh}</p><p class="prep-phrase__ko">${ph.ko}</p>${prepCopyBtn(ph.zh, "중국어 복사")}</div>`; }
+  function toolPanelHtml(t) {
+    const P = PREP, pay = P.payment;
+    let body = "";
+    if (t.id === "pay") {
+      const split = appTip("split-bill");
+      body = stepsHtml([
+        "Alipay(또는 WeChat Pay)를 엽니다.",
+        "가게에 QR이 붙어 있으면 <strong>「扫一扫 · Scan」</strong>으로 찍고 금액을 넣습니다.",
+        "직원이 스캔하는 가게면 <strong>「付款码 · Pay」</strong> 화면을 보여 줍니다.",
+        "결제 전 확인 화면에서 <strong>수수료(Service fee)</strong>를 확인하고 결제합니다.",
+      ]) +
+      `<p class="tool-note">1회 <strong>200위안 이하</strong>는 수수료 없음, 넘으면 약 <strong>3%</strong>가 붙어요.</p>` +
+      moreHtml("수수료 조건 · 출처", `<ul class="prep-list">${pay.fee.points.map((x) => `<li>${x}</li>`).join("")}</ul><p class="text-muted">${pay.fee.note}</p>${prepSourceHtml(pay.fee.source, pay.fee.checked)}`) +
+      moreHtml("백업 결제 방법 (카카오페이 · 네이버페이 · 카드사 앱)", `<div id="payment-backup-root"></div>`) +
+      (split ? moreHtml("동행끼리 경비 나누기", stepsHtml(split.steps) + `<p class="text-muted">${split.note}</p>${prepSourceHtml(split.source, split.checked)}${postLinks(split.sources)}`) : "");
+    } else if (t.id === "taxi") {
+      const x = ga("taxi-didi");
+      body = stepsHtml(x.steps) + `<ul class="prep-mini-tips">${(x.tips || []).map((m) => `<li>${m}</li>`).join("")}</ul>` +
+        phraseBox(LOCAL_PHRASES[1]) +
+        moreHtml("주의 · 안전", `<p class="prep-caution">${x.caution}</p><p class="text-muted">${x.note}</p><p class="text-muted">${(P.localTips.find((m) => m.id === "taxi-seatbelt") || {}).note || ""}</p>`);
+    } else if (t.id === "metro") {
+      const x = ga("subway");
+      body = stepsHtml(x.steps) + `<p class="tool-note">${x.note}</p>` + moreHtml("QR이 안 될 때 · 보안검색", `<p class="prep-caution">${x.caution}</p>`);
+    } else if (["delivery", "reserve", "map"].includes(t.id)) {
+      const x = appTip({ delivery: "meituan-delivery", reserve: "dianping-queue", map: "amap-saving" }[t.id]);
+      body = stepsHtml(x.steps) + (x.phrase ? phraseBox(x.phrase) : "") +
+        moreHtml("자세히 · 출처", `<p class="text-muted">${x.note}</p>${prepSourceHtml(x.source, x.checked)}${postLinks(x.sources)}`);
+    } else if (t.id === "phrase") {
+      body = `<div class="phrase-list">${LOCAL_PHRASES.map(phraseBox).join("")}</div><a class="btn prep-goto-local" href="phrases.html">중국어 회화 더 보기 (음성 포함) →</a>`;
+    } else if (t.id === "airport") {
+      body = `<div id="airport-root"></div>`;
+    } else if (t.id === "tips") {
+      const bus = ga("city-tour-bus");
+      body = `<div class="prep-tip-groups" id="local-tips-root"></div>` + (bus ? `<p class="tool-note"><strong>${bus.title}</strong> — ${bus.note}</p>` : "");
+    }
+    return `<section class="tool-panel" id="tool-${t.id}" hidden aria-labelledby="toolbtn-${t.id}">
+      <div class="tool-panel__head"><span class="tool-panel__icon">${TOOL_ICONS[t.id]}</span><h3>${t.label}</h3><button class="tool-panel__close" type="button" data-tool-close aria-label="메뉴로 돌아가기">메뉴</button></div>
+      ${body}</section>`;
+  }
+  function renderTools() {
+    document.getElementById("tool-grid").innerHTML = TOOLS.map((t) => `
+      <button class="tool-tile" type="button" role="listitem" id="toolbtn-${t.id}" data-tool="${t.id}" aria-expanded="false" aria-controls="tool-${t.id}">
+        <span class="tool-tile__icon">${TOOL_ICONS[t.id]}</span><span class="tool-tile__label">${t.label}</span>
+      </button>`).join("");
+    document.getElementById("tool-panels").innerHTML = TOOLS.map(toolPanelHtml).join("");
+    document.querySelectorAll("[data-tool]").forEach((b) => b.addEventListener("click", () => openTool(b.getAttribute("data-tool"), true)));
+    document.querySelectorAll("[data-tool-close]").forEach((b) => b.addEventListener("click", () => {
+      openTool(null); document.getElementById("tool-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+  function openTool(id, scroll) {
+    TOOLS.forEach((t) => {
+      const on = t.id === id;
+      document.getElementById("tool-" + t.id).hidden = !on;
+      const btn = document.getElementById("toolbtn-" + t.id);
+      btn.classList.toggle("is-active", on); btn.setAttribute("aria-expanded", String(on));
+    });
+    if (id && scroll) requestAnimationFrame(() => document.getElementById("tool-" + id).scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+  function setPrepTab(tab, scroll) {
+    ["before", "local"].forEach((k) => {
+      const on = k === tab;
+      document.getElementById("panel-" + k).hidden = !on;
+      const b = document.getElementById("tab-" + k);
+      b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on));
+    });
+    if (scroll) document.querySelector(".prep-tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function renderPrep() {
     renderChecklist();
-    renderEntry(); // v0.11.9
-
+    renderEntry();
     document.getElementById("essential-apps-note").textContent = PREP.essentialAppsNote;
     document.getElementById("essential-apps-root").innerHTML = PREP.essentialApps.map(appCardHtml).join("");
     document.getElementById("optional-apps-root").innerHTML = PREP.optionalApps.map(appCardHtml).join("");
-
+    renderTools(); // 현지 메뉴의 패널(결제 백업 · 공항 · 현지 팁 루트 포함)을 먼저 만듭니다
     renderPayment();
-    renderPaymentSetup();       // v0.11.9
+    renderPaymentSetup();
     renderConnectivity();
-    renderConnectivityPoints(); // v0.11.9
-    renderAirport();            // v0.11.9
+    renderConnectivityPoints();
+    renderAirport();
     renderPowerBank();
-    renderPacking();            // v0.11.9
-
-    document.getElementById("getting-around-note").textContent = PREP.gettingAroundNote;
-    document.getElementById("getting-around-root").innerHTML = PREP.gettingAround.map(gettingAroundCardHtml).join("");
-
+    renderPacking();
     renderEmergencyCash();
-
-    renderLocalTips(); // v0.11.9 — 주제별 묶음 목록
-    renderAppTips();   // v0.13.1
+    renderLocalTips();
+    document.querySelectorAll("[data-prep-tab]").forEach((b) => b.addEventListener("click", () => setPrepTab(b.getAttribute("data-prep-tab"), true)));
   }
 
   document.addEventListener("DOMContentLoaded", renderPrep);
 
-  // v0.11.9 — prep.html#prep-airport 처럼 섹션 주소로 들어오면 해당 accordion을 펼칩니다.
+  // 주소로 바로 열기: #before · #local · #tool-taxi 등, 그리고 예전 섹션 주소(#prep-airport 등) 호환
+  const LEGACY_TOOL = { "prep-airport": "airport", "prep-getting-around": "taxi", "prep-tips": "tips", "prep-app-tips": "delivery" };
   function openPrepHashSection() {
     const id = (location.hash || "").slice(1);
+    if (!id) return;
+    if (id === "local") { setPrepTab("local"); return; }
+    if (id === "before") { setPrepTab("before"); return; }
+    const tool = id.indexOf("tool-") === 0 ? id.slice(5) : LEGACY_TOOL[id];
+    if (tool && document.getElementById("tool-" + tool)) { setPrepTab("local"); openTool(tool, true); return; }
     if (!/^prep-[a-z-]+$/.test(id)) return;
     const el = document.getElementById(id);
-    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "start" }); }
+    if (el && el.tagName === "DETAILS") { setPrepTab("before"); el.open = true; el.scrollIntoView({ block: "start" }); }
   }
   document.addEventListener("DOMContentLoaded", openPrepHashSection);
   window.addEventListener("hashchange", openPrepHashSection);

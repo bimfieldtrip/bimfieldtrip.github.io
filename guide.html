@@ -7,12 +7,13 @@
 <meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23ffffff%27 stroke=%27%231a2c5c%27 stroke-width=%274%27/%3E%3Ccircle cx=%2750%27 cy=%2730%27 r=%277%27 fill=%27%231a2c5c%27/%3E%3Ccircle cx=%2728%27 cy=%2770%27 r=%277%27 fill=%27%234863b5%27/%3E%3Ccircle cx=%2772%27 cy=%2770%27 r=%277%27 fill=%27%234863b5%27/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-page="guide">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
-<div class="demo-strip"><span class="demo-strip__dot"></span><strong>FIELD GUIDE</strong>&nbsp;— Information Reference</div>
+<div class="demo-strip"><span class="demo-strip__dot"></span><strong>상하이 가이드</strong>&nbsp;— 정보 안내용</div>
 
 <header class="site-header">
   <div class="site-header__bar">
@@ -28,9 +29,9 @@
 
 <main id="main" class="container">
   <div class="page-head">
-    <div class="kicker">SHANGHAI GUIDE</div>
-    <h1>볼거리 · 먹거리 · 쇼핑 · 기념품</h1>
-    <p class="page-head__desc">상하이에서 볼거리, 먹거리, 카페, 쇼핑, 기념품을 한곳에 정리했습니다.<br>운영시간과 재고는 변동될 수 있으므로 방문 당일 현지 지도앱에서 확인하세요.</p>
+    <div class="kicker">상하이 가이드</div>
+    <h1>어디 갈까요?</h1>
+    <p class="page-head__desc">지역을 고르면 관광 · 음식 · 카페 · 쇼핑을 바로 볼 수 있어요. 영업시간은 방문 당일 지도 앱에서 확인하세요.</p>
   </div>
 
   <div class="guide-search">
@@ -40,26 +41,23 @@
 
   <!-- 검색 중일 때만 표시: 모든 지역을 가로지르는 결과 -->
   <section id="guide-search-results" class="guide-search-results" hidden>
-    <div class="manifest-title"><span class="manifest-title__num">SEARCH</span><span id="search-result-count"></span><span class="manifest-title__line"></span></div>
-    <div class="guide-grid" id="search-root"></div>
-    <div id="search-extra-wrap" hidden>
-      <div class="manifest-title"><span class="manifest-title__num">MORE</span>장소 더 보기<span class="manifest-title__line"></span></div>
-      <div class="xe-list" id="search-extra-root"></div>
-    </div>
+    <p class="search-count" id="search-result-count"></p>
+    <div class="place-list" id="search-root"></div>
+    <div id="search-extra-wrap" hidden><div id="search-extra-root"></div></div>
     <div id="search-brand-wrap" hidden>
-      <div class="manifest-title"><span class="manifest-title__num">BRAND</span>브랜드 · 배달 추천<span class="manifest-title__line"></span></div>
+      <h3 class="search-subhead">브랜드 · 배달 추천</h3>
       <div class="brand-list" id="search-brand-root"></div>
     </div>
     <div id="search-souvenir-wrap" hidden>
-      <div class="manifest-title"><span class="manifest-title__num">SOUVENIRS</span>기념품<span class="manifest-title__line"></span></div>
+      <h3 class="search-subhead">기념품</h3>
       <div class="sv-grid sv-grid--search" id="search-souvenir-root"></div>
     </div>
   </section>
 
   <!-- 01 · 전체 지도 → 지역 선택 -->
   <section id="guide-overview" class="guide-overview">
-    <div class="manifest-title" style="margin-top:6px;"><span class="manifest-title__num">01</span>지역 선택 · CHOOSE AN AREA<span class="manifest-title__line"></span></div>
-    <p class="guide-map__note">상하이는 이동 시간이 길어서, "지금 있는 지역"부터 고르는 편이 편합니다. 지도나 아래 카드에서 지역을 누르면 그 지역의 지도와 관광 · 음식 · 카페 · 쇼핑 스팟이 열립니다.</p>
+    <h2 class="guide-section-title">지역 선택</h2>
+    <p class="guide-map__note">지금 있는 지역부터 고르면 편해요. 지도나 아래 카드에서 지역을 누르세요.</p>
     <div class="guide-overview__layout">
       <div class="guide-map-wrap guide-map-wrap--overview">
         <div class="ovi" id="guide-map-illust" role="group" aria-label="상하이 지역 선택 지도" hidden></div>
@@ -74,19 +72,23 @@
   <section id="region-detail" class="region-detail" hidden>
     <div class="region-switch" id="region-switch" aria-label="다른 지역으로 이동"></div>
     <div class="region-detail__head">
-      <div class="manifest-title" style="margin:6px 0 10px;"><span class="manifest-title__num">02</span><span id="region-kicker">AREA</span><span class="manifest-title__line"></span></div>
-      <h2 class="region-detail__title" id="region-title"></h2>
-      <div class="region-detail__en" id="region-en"></div>
+      <h2 class="region-detail__title"><span id="region-title"></span> <span class="region-detail__count" id="region-kicker"></span></h2>
+      <div class="region-detail__en" id="region-en" hidden></div>
       <p class="region-detail__desc" id="region-desc"></p>
     </div>
-    <div class="guide-map-wrap guide-map-wrap--region">
-      <svg id="region-map-svg" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="지역 상세 스케매틱 지도"></svg>
-      <div class="region-map__legend" id="region-map-legend"></div>
-    </div>
-    <p class="guide-map__note">핀 번호 = 아래 카드 번호. 핀 위치는 대략적인 상대 위치이며, 정확한 길찾기는 카드의 高德地图 버튼을 쓰세요.</p>
-    <div class="filter-bar" id="region-cat-filter" role="toolbar" aria-label="카테고리 필터"></div>
-    <div class="guide-grid" id="region-root"></div>
-    <div id="region-extra-root"></div>
+    <!-- v0.14 — 지역을 고르면 카테고리 필터를 바로 쓸 수 있게 제목 바로 아래(모바일에서는 상단 고정) -->
+    <div class="filter-bar filter-bar--sticky" id="region-cat-filter" role="toolbar" aria-label="카테고리 필터"></div>
+    <!-- v0.14 — 상세 지도는 실제 지도 개선 전까지 접어 둡니다 -->
+    <details class="region-mapfold" id="region-mapfold">
+      <summary>지역 지도 보기 <span>대략적인 위치</span></summary>
+      <div class="guide-map-wrap guide-map-wrap--region">
+        <svg id="region-map-svg" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="지역 상세 스케매틱 지도"></svg>
+        <div class="region-map__legend" id="region-map-legend"></div>
+      </div>
+      <p class="guide-map__note">핀 번호는 아래 카드 번호입니다. 위치는 대략적이니 길찾기는 카드의 高德地图 버튼을 쓰세요.</p>
+    </details>
+    <div class="place-list" id="region-root"></div>
+    <div id="region-extra-root" hidden></div>
     <div class="region-detail__foot">
       <button class="btn btn--sm btn--ghost" type="button" data-region-back>↑ 전체 지도로</button>
       <button class="btn btn--sm" type="button" id="region-next"></button>
@@ -96,7 +98,7 @@
   <!-- 03 · 기념품 (기존 SOUVENIRS 탭 내용 그대로) -->
   <section id="guide-souvenirs" class="guide-souvenirs">
     <details class="guide-fold" id="souvenir-fold">
-      <summary class="manifest-title"><span class="manifest-title__num">03</span><span>기념품 체크리스트<span class="souv-title-en"> · SOUVENIRS</span></span><span class="guide-fold__count" id="souvenir-count" hidden></span><span class="manifest-title__line"></span></summary>
+      <summary class="manifest-title"><span>기념품 체크리스트</span><span class="guide-fold__count" id="souvenir-count" hidden></span><span class="manifest-title__line"></span></summary>
       <div class="souv" id="souvenir-root"></div>
     </details>
   </section>
@@ -104,13 +106,13 @@
   <!-- 04 · 브랜드 · 배달 추천 (v0.13.1 — 지점을 특정하지 않는 체인) -->
   <section id="guide-brands" class="guide-souvenirs">
     <details class="guide-fold" id="brand-fold">
-      <summary class="manifest-title"><span class="manifest-title__num">04</span><span>브랜드 · 배달 추천<span class="souv-title-en"> · CHAINS &amp; DELIVERY</span></span><span class="manifest-title__line"></span></summary>
+      <summary class="manifest-title"><span>브랜드 · 배달 추천</span><span class="manifest-title__line"></span></summary>
       <div class="gbrand" id="brand-root"></div>
     </details>
   </section>
 </main>
 
-<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.13.1 · SHANGHAI GUIDE</footer>
+<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.14.0 · 상하이 가이드</footer>
 <nav class="bottom-nav" data-bottom-nav aria-label="주요 메뉴 (모바일)"></nav>
 
 <script src="js/config.js"></script>
@@ -551,39 +553,63 @@
       (zh && !same(zh, t) ? `<div class="guide-card__name-zh" lang="zh-CN">${zh}</div>` : "");
   }
 
-  // ---------- 공용 Guide 카드 템플릿 ----------
-  // [대표 이미지] → 카테고리 · 지역 → 장소명 / 중국어명 → 설명 → 중국어 주소 → 高德地图 · NAME · ADDRESS · PHOTOS ↗ → MORE
-  function guideCardHtml(spot, num) {
-    const mapUrl = amapSearchUrl(spot);
-    const photosUrl = guideImageSearchUrl(spot);
-    const moreRows = guideMoreRowsHtml(spot);
-    const region = regionOf(spot);
-    const cat = spotCats(spot)[0];
-    const copyButtons = [
-      spot.name_zh ? `<button class="copy-btn copy-btn--sm" type="button" data-copy="${escapeAttr(spot.name_zh)}">${icon("copy")}<span>NAME</span></button>` : "",
-      spot.address ? `<button class="copy-btn copy-btn--sm" type="button" data-copy="${escapeAttr(spot.address)}">${icon("copy")}<span>ADDRESS</span></button>` : "",
-    ].filter(Boolean).join("");
-    return `
-      <article class="guide-card" id="card-${escapeAttr(spot.id)}" data-cat="${cat}">
-        ${guidePhotoHtml(spot)}
-        <div class="guide-card__body">
-          <div class="guide-card__top">
-            <div class="guide-card__category">${num ? `<span class="guide-card__num guide-card__num--${cat}">${num}</span>` : ""}${spot.category}</div>
-            <div class="guide-card__area">${region ? region.name_en : spot.area}</div>
-          </div>
-          ${guideTitleHtml(spot)}
-          ${spot.note ? `<div class="guide-card__note">${spot.note}</div>` : ""}
-          ${spot.address ? `<div class="guide-card__addr">${icon("pin")} ${spot.address}</div>` : ""}
-          <div class="guide-card__actions">
-            ${mapUrl ? `<a class="btn btn--sm" href="${mapUrl}" target="_blank" rel="noopener">${icon("pin")}<span>高德地图</span></a>` : ""}
-            ${copyButtons}
-            ${photosUrl ? `<a class="copy-btn copy-btn--sm guide-card__photos-btn" href="${escapeAttr(photosUrl)}" target="_blank" rel="noopener noreferrer">${icon("camera")}<span>PHOTOS ↗</span></a>` : ""}
-          </div>
-          ${moreRows ? `<details class="guide-card__more"><summary>&nbsp;</summary><div class="guide-card__more-body">${moreRows}</div></details>` : ""}
-        </div>
-      </article>
-    `;
+  // ---------- 공용 장소 카드 (v0.14 — 모바일 우선) ----------
+  // 기본: [사진 썸네일] 카테고리 · 지역 / 장소명(한국어) / 중국어명 / 한 줄 특징 / 高德地图 · 중국어 이름 복사
+  // 펼치기(상세 정보): 주소(복사) · 영업시간 · 대표 메뉴 · 방문 팁 · 사진 검색 · 사진 출처 · 확인 출처
+  const CAT_LABEL = { see: "관광", eat: "음식", cafe: "카페", shop: "쇼핑" };
+  function guideOneLine(spot) {
+    if (spot.note) return spot.note;
+    const sig = Array.isArray(spot.signature) ? spot.signature.join(" · ") : spot.signature;
+    return sig || "";
   }
+  function guideDetailRowsHtml(spot, isExtra) {
+    const rows = [];
+    const row = (k, v) => rows.push(`<div class="pc-row"><dt>${k}</dt><dd>${v}</dd></div>`);
+    if (spot.address) row("주소", `<span lang="zh-CN">${spot.address}</span> <button class="copy-btn copy-btn--sm pc-inline-copy" type="button" data-copy="${escapeAttr(spot.address)}">${icon("copy")}<span>주소 복사</span></button>`);
+    if (spot.hours) row("영업시간", `${spot.hours} <span class="text-faint">(변동 가능)</span>`);
+    if (spot.signature) row("대표 메뉴", Array.isArray(spot.signature) ? spot.signature.join(" · ") : spot.signature);
+    if (spot.price) row("가격", spot.price);
+    if (spot.reservationNote) row("예약 · 웨이팅", spot.reservationNote);
+    if (spot.tip) row("방문 팁", spot.tip);
+    if (spot.metro) row("지하철", spot.metro);
+    const links = [];
+    const photosUrl = !isExtra ? guideImageSearchUrl(spot) : "";
+    if (photosUrl) links.push(`<a href="${escapeAttr(photosUrl)}" target="_blank" rel="noopener noreferrer">사진 더 보기 ↗</a>`);
+    const credit = !isExtra && spot.image && spot.image_kind !== "illustration" ? guideCreditText(spot) : "";
+    if (credit) links.push(spot.image_source_url ? `<a href="${escapeAttr(spot.image_source_url)}" target="_blank" rel="noopener noreferrer">사진: ${escapeAttr(credit)}</a>` : `사진: ${escapeAttr(credit)}`);
+    if (!isExtra && spot.image_kind === "illustration" && spot.illustration_ready) links.push("이미지: AI 생성 콘셉트(실제 사진 아님)");
+    if (links.length) row("사진", links.join(" · "));
+    const src = isExtra ? xeSourceHtml(spot) : "";
+    if (src) row("출처", src);
+    return rows.join("");
+  }
+  function placeCardHtml(spot, num, opts) {
+    opts = opts || {};
+    const isExtra = !!opts.extra;
+    const mapUrl = amapSearchUrl(spot);
+    const region = isExtra ? GUIDE_REGIONS.find((r) => r.key === spot.region) : regionOf(spot);
+    const cat = spotCats(spot)[0];
+    const one = guideOneLine(spot);
+    const detail = guideDetailRowsHtml(spot, isExtra);
+    const idAttr = opts.noId ? "" : ` id="card-${escapeAttr(spot.id)}"`;
+    return `
+      <article class="pcard${isExtra ? " pcard--nophoto" : ""}"${idAttr} data-cat="${cat}">
+        ${isExtra ? "" : `<div class="pcard__thumb">${guidePhotoHtml(spot)}</div>`}
+        <div class="pcard__body">
+          <div class="pcard__meta">${num ? `<span class="pcard__num pcard__num--${cat}">${num}</span>` : `<span class="pcard__dot pcard__dot--${cat}"></span>`}<span>${CAT_LABEL[cat] || ""}</span>${region ? `<span class="pcard__sep">·</span><span>${region.short}</span>` : ""}</div>
+          ${guideTitleHtml(spot)}
+          ${one ? `<p class="pcard__one">${one}</p>` : ""}
+        </div>
+        <div class="pcard__actions">
+          ${mapUrl ? `<a class="btn pcard__map" href="${mapUrl}" target="_blank" rel="noopener">${icon("pin")}<span>高德地图</span></a>` : ""}
+          ${spot.name_zh ? `<button class="copy-btn pcard__copy" type="button" data-copy="${escapeAttr(spot.name_zh)}">${icon("copy")}<span>중국어 이름 복사</span></button>` : ""}
+        </div>
+        ${detail ? `<details class="pcard__more"><summary>상세 정보</summary><dl class="pcard__rows">${detail}</dl></details>` : ""}
+        ${opts.goto ? `<a class="pcard__go" href="#spot=${escapeAttr(spot.id)}">${region ? region.short : ""} 지역에서 보기 →</a>` : ""}
+      </article>`;
+  }
+  // 기존 이름 유지(다른 코드에서 호출) — 새 카드로 연결
+  function guideCardHtml(spot, num) { return placeCardHtml(spot, num); }
   function emptyBoxHtml(msg) {
     return `<div class="placeholder-box">${msg}</div>`;
   }
@@ -854,7 +880,7 @@
     sec.hidden = false;
     const list = spotsInRegion(region);
     const c = catCounts(list.concat(extraEatsIn(region))); // v0.13.1: 장소 더 보기 항목도 필터 개수에 포함
-    document.getElementById("region-kicker").textContent = "AREA · " + list.length + "곳";
+    document.getElementById("region-kicker").textContent = (list.length + extraEatsIn(region).length) + "곳";
     document.getElementById("region-title").textContent = region.name_ko;
     document.getElementById("region-en").textContent = region.name_en;
     document.getElementById("region-desc").textContent = region.desc;
@@ -867,10 +893,10 @@
 
     const numbered = list.map((s, i) => ({ s, n: i + 1 }));
     const shown = numbered.filter(({ s }) => activeCat === "all" || spotCats(s).includes(activeCat));
-    document.getElementById("region-root").innerHTML = shown.length
-      ? shown.map(({ s, n }) => guideCardHtml(s, n)).join("")
-      : (extraEatsIn(region).some((d) => spotCats(d).includes(activeCat)) ? "" : emptyBoxHtml("이 지역에는 해당 카테고리의 장소가 없습니다."));
-    renderExtraEats(region);
+    // v0.14 — 사진 카드(지도 번호) 다음에 사진 없는 신규 장소를 같은 목록 · 같은 필터로 이어서 보여 줍니다.
+    const extras = extraEatsIn(region).filter((d) => activeCat === "all" || spotCats(d).includes(activeCat));
+    const html = shown.map(({ s, n }) => placeCardHtml(s, n)).join("") + extras.map((d) => placeCardHtml(d, 0, { extra: true })).join("");
+    document.getElementById("region-root").innerHTML = html || emptyBoxHtml("이 지역에는 해당 카테고리의 장소가 없습니다.");
 
     const idx = GUIDE_REGIONS.indexOf(region);
     const next = GUIDE_REGIONS[(idx + 1) % GUIDE_REGIONS.length];
@@ -998,7 +1024,7 @@
         <div><span class="brand-item__name">${escapeAttr(b.name)}</span>${b.name_zh ? `<span class="brand-item__zh" lang="zh-CN">${escapeAttr(b.name_zh)}</span>` : ""}</div>
         <p class="brand-item__note">${escapeAttr(b.note)}</p>
         ${b.branch ? `<p class="brand-item__note">${escapeAttr(b.branch)}</p>` : ""}
-        <div class="brand-item__tags">${(b.tags || []).map((t) => `<span class="brand-item__tag">${escapeAttr(t)}</span>`).join("")}${zh ? `<button class="copy-btn copy-btn--sm" type="button" data-copy="${escapeAttr(zh)}">${icon("copy")}<span>NAME</span></button>` : ""}</div>
+        <div class="brand-item__tags">${(b.tags || []).map((t) => `<span class="brand-item__tag">${escapeAttr(t)}</span>`).join("")}${zh ? `<button class="copy-btn copy-btn--sm" type="button" data-copy="${escapeAttr(zh)}">${icon("copy")}<span>중국어 이름 복사</span></button>` : ""}</div>
         ${posts ? `<div class="brand-item__src">후기: ${posts}</div>` : ""}
       </article>`;
   }
@@ -1034,10 +1060,12 @@
     const souv = GUIDE_SOUVENIRS.filter(souvenirMatches);
     const souvNew = SOUV_CARDS.filter((c) => c.isNew && [c.title, c.orig].join(" ").toLowerCase().includes(searchQuery));
     const brands = BRANDS.filter(brandMatches);
-    document.getElementById("search-result-count").textContent = "검색 결과 " + spots.length + "곳" + (extras.length ? " · 장소 더 보기 " + extras.length : "") + (brands.length ? " · 브랜드 " + brands.length : "") + (souv.length + souvNew.length ? " · 기념품 " + (souv.length + souvNew.length) : "");
-    document.getElementById("search-root").innerHTML = spots.length ? spots.map((s) => guideCardHtml(s)).join("") : (extras.length || brands.length ? "" : emptyBoxHtml("조건에 맞는 장소가 없습니다."));
-    document.getElementById("search-extra-wrap").hidden = !extras.length;
-    document.getElementById("search-extra-root").innerHTML = extras.map((d) => extraEatHtml(d, true)).join("");
+    document.getElementById("search-result-count").textContent = "장소 " + (spots.length + extras.length) + "곳" + "" + (brands.length ? " · 브랜드 " + brands.length : "") + (souv.length + souvNew.length ? " · 기념품 " + (souv.length + souvNew.length) : "");
+    // v0.14 — 기존 장소와 신규 장소를 한 목록으로
+    const placesHtml = spots.map((s) => placeCardHtml(s, 0, { noId: true, goto: true })).concat(extras.map((d) => placeCardHtml(d, 0, { extra: true, noId: true, goto: true }))).join("");
+    document.getElementById("search-root").innerHTML = placesHtml || (brands.length ? "" : emptyBoxHtml("조건에 맞는 장소가 없습니다."));
+    document.getElementById("search-extra-wrap").hidden = true;
+    document.getElementById("search-extra-root").innerHTML = "";
     document.getElementById("search-brand-wrap").hidden = !brands.length;
     document.getElementById("search-brand-root").innerHTML = brands.map(brandItemHtml).join("");
     document.getElementById("search-souvenir-wrap").hidden = !(souv.length + souvNew.length);
@@ -1095,6 +1123,12 @@
     renderRegionGrid();
     renderSouvenirs();
     renderBrands(); // v0.13.1
+    // v0.14 — 접힌 지역 지도를 펼칠 때 화면 폭에 맞춰 다시 그림
+    const mf = document.getElementById("region-mapfold");
+    if (mf) mf.addEventListener("toggle", () => {
+      const region = GUIDE_REGIONS.find((r) => r.key === activeRegionKey);
+      if (mf.open && region) renderRegionMap(region, spotsInRegion(region));
+    });
     handleHashRoute();
     document.querySelectorAll("[data-region-back]").forEach((b) => b.addEventListener("click", () => {
       document.getElementById("guide-overview").scrollIntoView({ behavior: "smooth", block: "start" });

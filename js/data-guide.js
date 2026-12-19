@@ -606,7 +606,7 @@ const GUIDE_SOUVENIR_CARDS = [
   { id: "gsv-tagi-accessories", group: "goods", title: "TAGI 액세서리", orig: "TAGI.", photo: GUIDE_SOUVENIR_DIR + "tagi-bag-as-accessory-example.webp", shops: ["gs-tagi"] },
   { id: "gsv-custom-magnet", group: "goods", title: "상하이 마그넷", orig: "우캉맨션 · 동방명주", photos: [GUIDE_SOUVENIR_DIR + "wukang-mansion-magnet.webp", GUIDE_SOUVENIR_DIR + "shanghai-architecture-magnet.webp"], shops: ["gs-monogram"], tag: "예시 사진" }, // 커스텀 제작 여부·monogram 판매 상품인지 미확인
   { id: "gsv-starbucks-city-mug", group: "goods", title: "스타벅스 상하이 시티 머그", orig: "Starbucks Shanghai", photo: GUIDE_SOUVENIR_DIR + "starbucks-shanghai-mug.webp", where: "스타벅스 매장" },
-  { id: "gsv-shanghai-character-goods", group: "goods", title: "상하이 디즈니 캐릭터 인형", orig: "Shanghai Disney", photo: GUIDE_SOUVENIR_DIR + "disney-linabell-plush.webp", where: "구매처 확인 필요", shops: ["gs-disney-store-lujiazui"] }, // v0.13.1 구매처: 루자쭈이 디즈니 스토어
+  { id: "gsv-shanghai-character-goods", group: "goods", title: "상하이 디즈니 캐릭터 인형", orig: "Shanghai Disney", photo: GUIDE_SOUVENIR_DIR + "disney-linabell-plush.webp", where: "디즈니 스토어 루자쭈이(上海市浦东新区丰和路180号, 동방명주 앞) · 재고는 현지 확인" }, // v0.14 구매처 문구로 안내(신규 장소 카드는 비공개)
   { id: "gsv-hello-kitty-dimsum-doll", group: "goods", title: "헬로키티 딤섬 굿즈", orig: "Hello Kitty", photo: GUIDE_SOUVENIR_DIR + "hello-kitty-dimsum-promotional.webp", where: "산리오 宏伊国际广场店(南京东路299号)에서 상하이 한정 아침식사(샤오롱바오 · 생지엔) 시리즈를 판매한다는 보도 · 재고는 현지 확인", tag: "홍보 이미지" }, // v0.13.1 근거: https://hao.cnyes.com/post/181700
   { id: "gsv-adidas-cny-items", group: "goods", title: "아디다스 중국풍 의류", orig: "adidas", photo: GUIDE_SOUVENIR_DIR + "adidas-china-style-clothing.webp", where: "아디다스 매장", tag: "예시 사진" },
   { id: "gsv-levis", group: "goods", title: "리바이스 의류", orig: "Levi's", photo: GUIDE_SOUVENIR_DIR + "levis-clothing.webp", where: "리바이스 매장", tag: "예시 사진" },
@@ -621,6 +621,7 @@ const GUIDE_SOUVENIR_CARDS = [
 GUIDE_SOUVENIR_CARDS.forEach((c) => { if (c.photo || c.photos) c.license = "unverified"; });
 
 // ===== GUIDE_SPOT_DRAFTS (v0.11.7 · 화면에 표시하지 않는 내부 후보) =====
+// v0.14 — 사진이 없는 신규 장소는 GUIDE에 표시하지 않습니다(운영진 결정 2026-12-19). 모든 항목 listed: false · 데이터만 보존.
 // 위치·지점·운영 근거를 확인한 신규 장소 후보입니다. 해당 장소와 정확히 일치하는 이미지를 확보하고
 // 사용자가 승인한 뒤에만 GUIDE_SPOTS로 옮겨 카드로 공개합니다. 기존 56곳의 이미지를 재활용하지 않습니다.
 // priority: "selected"(사용자 선정 신규 카드 우선 대상) | "confirmed"(2차 검증 통과 · 추가 승인 필요) | "address-pending"(입구 주소 확인 필요)
@@ -634,22 +635,22 @@ GUIDE_SOUVENIR_CARDS.forEach((c) => { if (c.photo || c.photos) c.license = "unve
 //   Matcha Wang · Apoli Itabakery 는 listed 없음 = 완전 비공개 후보.
 //   name_zh = 출처로 확인된 상호(미쉐린·보도·上海市文旅推广网). NAME 복사·高德 검색어에 그대로 쓰이므로 확인되지 않은 지점 표기는 넣지 않고 별칭으로만 둡니다.
 const GUIDE_SPOT_DRAFTS = [
-  { id: "gs-nanxiang-mantou-yuyuan", listed: true, priority: "selected", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-nanxiang-mantou-yuyuan", listed: false, priority: "selected", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "Nanxiang Steamed Bun (City God Temple)", name_zh: "南翔馒头店", title: "난샹만두", title_zh: "南翔馒头店",
     address: "上海市黄浦区城隍庙豫园路85号", hours: "", note: "2026 미쉐린 가이드 빕구르망에 오른 샤오롱바오 집. 예원 관광과 같은 동선입니다.",
     aliases: ["南翔馒头店（城隍庙）", "남상만두점", "난샹만두", "남상만두", "샤오롱바오", "小笼包"], image_status: "pending — 해당 매장 실사 확보 필요",
     sources: ["https://guide.michelin.com/sg/zh_CN/shanghai-municipality/shanghai/restaurant/nanxiang-steamed-bun-city-god-temple"] },
-  { id: "gs-sheng-yong-xing-bund", listed: true, priority: "selected", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-sheng-yong-xing-bund", listed: false, priority: "selected", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "Sheng Yong Xing (The Bund)", name_zh: "晟永兴", title: "성용싱", title_zh: "晟永兴",
     address: "上海市黄浦区广东路20号外滩5号5楼", hours: "", note: "2026 미쉐린 가이드 1스타 베이징 요리(베이징덕)점. 예약은 식당에 직접 문의합니다.",
     tip: "미쉐린 가이드 안내: 예약은 식당이 직접 관리합니다(전화 +86 21 6330 2885).", aliases: ["Sheng Yong Xing", "晟永兴（外滩）", "성용싱", "베이징덕", "北京烤鸭"], image_status: "pending — 해당 매장 실사 확보 필요",
     sources: ["https://guide.michelin.com/hk/zh_HK/shanghai-municipality/shanghai/restaurant/sheng-yong-xing"] },
-  { id: "gs-jiajia-tangbao-huanghe", listed: true, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-jiajia-tangbao-huanghe", listed: false, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "Jia Jia Tang Bao (Huanghe Road)", name_zh: "佳家汤包（黄河路店）", title: "지아지아탕바오", title_zh: "佳家汤包（黄河路店）",
     address: "上海市黄浦区黄河路127号", hours: "07:00/07:30–20:30 (출처마다 시작 시각이 다름)", note: "인민광장 근처의 탕바오(汤包) 전문점.",
     aliases: ["지아지아탕바오", "탕바오", "汤包"], image_status: "pending — 해당 매장 실사 확보 필요",
     sources: ["https://www.trvlogue.com/ko/jiajia-tangbao-shanghai-review", "https://hk.trip.com/restaurant/china/shanghai/detail/jia-jia-tang-bao-11144394/"] },
-  { id: "gs-luochunge-zhejiang", listed: true, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-luochunge-zhejiang", listed: false, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "Luochunge Shengjian", name_zh: "萝春阁", title: "뤄춘거", title_zh: "萝春阁",
     address: "上海市黄浦区浙江中路425号", hours: "", note: "생지엔(生煎)으로 알려진 노포 브랜드. 2026년 1월 28일 21년 만에 浙江中路에서 다시 문을 열었습니다.",
     tip: "재개장 첫날 1시간 반 만에 매진됐다는 보도가 있어 이른 시간 방문이 좋습니다.", aliases: ["萝春阁（浙江中路）", "뤄춘거", "생지엔", "生煎"], image_status: "pending — 해당 매장 실사 확보 필요",
@@ -668,7 +669,7 @@ const GUIDE_SPOT_DRAFTS = [
   // ===== v0.13.1 신규 (2026-12-19 확인) — 여행 자료 정리본(공개 인스타그램 게시물)에서 고른 장소 =====
   // 지점 · 주소 · 운영을 외부 자료(미쉐린 · 상하이시 정부 · SmartShanghai · 공식 사이트 · 최근 방문기)로 확인한 곳만 넣었습니다.
   // posts: 원 게시물 링크(공개 게시물). 사진이 없으므로 "장소 더 보기" 정보형 목록과 검색에만 표시하고, 지역 지도 핀은 넣지 않습니다.
-  { id: "gs-dahuchun-sichuan", listed: true, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-dahuchun-sichuan", listed: false, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "Da Hu Chun (Middle Sichuan Road)", name_zh: "大壶春（四川中路店）", title: "다후춘", title_zh: "大壶春（四川中路店）",
     address: "上海市黄浦区四川中路136号", hours: "매일 08:00–21:00 (미쉐린 가이드 기준)",
     note: "미쉐린 빕구르망에 오른 생지엔(生煎) 노포. 1932년 이 거리에서 시작했고 새우 · 게살 생지엔도 있습니다.",
@@ -676,7 +677,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["다후춘", "대호춘", "생지엔", "셩지엔", "生煎"], image_status: "pending",
     sources: ["https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/da-hu-chun-middle-sichuan-road"],
     posts: ["https://www.instagram.com/reel/DdV3Rq-TF8L/"] },
-  { id: "gs-jingyunhua-newworld", listed: true, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-jingyunhua-newworld", listed: false, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "King Wing Duck (New World City)", name_zh: "京云华（新世界城店）", title: "경운화", title_zh: "京云华（新世界城店）",
     address: "上海市黄浦区南京西路2-68号 新世界城 9楼", hours: "10:30–21:00 (2026 방문기 기준)",
     note: "인민광장과 난징동루 사이 신세계성 9층의 베이징덕 집. 2인 세트로 베이징덕과 여러 요리를 함께 맛볼 수 있습니다.",
@@ -684,7 +685,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["경운화", "징윈화", "King Wing Duck", "베이징덕", "北京烤鸭"], image_status: "pending",
     sources: ["https://www.trvlogue.com/ko/shanghai-jingyunhua-peking-duck"],
     posts: ["https://www.instagram.com/reel/DfKLlnxTFdF/"] },
-  { id: "gs-huxi-noodle-guangdong", listed: true, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-huxi-noodle-guangdong", listed: false, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "Huxi Laonongtang Noodle (Guangdong Road)", name_zh: "沪西老弄堂面馆（广东路店）", title: "후시라오농탕면관", title_zh: "沪西老弄堂面馆（广东路店）",
     address: "上海市黄浦区广东路500号", hours: "",
     note: "끼니때마다 줄을 서는 상하이식 국수(本帮面) 집. 조개 · 돼지간 국수와 매운 고기(辣肉) 국수가 유명합니다.",
@@ -692,7 +693,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["후시라오농탕", "후시라오농탕 미엔관", "沪西老弄堂", "국수", "面"], image_status: "pending",
     sources: ["https://www.shobserver.cn/sgh/detail?id=1713774"],
     posts: ["https://www.instagram.com/reel/DflApzNSDB9/", "https://www.instagram.com/p/DWnzV-_kjrc/"] },
-  { id: "gs-hongkuijia-peoples-square", listed: true, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
+  { id: "gs-hongkuijia-peoples-square", listed: false, priority: "confirmed", region: "bund", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING EAST · BUND",
     name: "Hong Kui Jia (People's Square)", name_zh: "红盔甲·小龙虾（人民广场店）", title: "홍쿠이지아", title_zh: "红盔甲·小龙虾（人民广场店）",
     address: "上海市黄浦区金陵东路500号", hours: "",
     note: "민물가재(小龙虾) 전문점. 마늘 · 마라 · 십삼향 · 얼음 가재 등 맛을 고를 수 있고, 마늘 가재에 면을 추가하는 조합이 많이 추천됩니다.",
@@ -700,14 +701,14 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["홍쿠이지아", "홍쿠이자", "红盔甲", "가재", "룽샤", "小龙虾"], image_status: "pending",
     sources: ["https://www.smartshanghai.com/venue/17703/hong_kui_jia_peoples_square", "https://you.ctrip.com/food/2/15157834.html"],
     posts: ["https://www.instagram.com/reel/DfWyUZoIgDd/", "https://www.instagram.com/reel/DgfEhmkTIN2/"] },
-  { id: "gs-new-world-daimaru", listed: true, priority: "confirmed", region: "bund", tab: "shop", category: "SHOP", area: "NANJING EAST · BUND",
+  { id: "gs-new-world-daimaru", listed: false, priority: "confirmed", region: "bund", tab: "shop", category: "SHOP", area: "NANJING EAST · BUND",
     name: "Shanghai New World Daimaru", name_zh: "上海新世界大丸百货", title: "신세계 다이마루 백화점", title_zh: "上海新世界大丸百货",
     address: "上海市黄浦区南京东路228号", hours: "10:00–22:00 (상하이시 상무위원회 안내)",
     note: "난징동루 보행가와 허난루 교차로의 대형 백화점. 중앙 아트리움의 나선형 에스컬레이터가 볼거리이고, 지하 식당가에서 간단히 먹기 좋습니다.",
     aliases: ["신세계 다이마루", "다이마루", "新世界大丸", "나선형 에스컬레이터"], image_status: "pending",
     sources: ["https://english.shanghai.gov.cn/en-ShoppingCenters/20231217/37b23a3309f645798341a0c11c8996a1.html"],
     posts: ["https://www.instagram.com/reel/DeoXnvZK60J/"] },
-  { id: "gs-disney-store-lujiazui", listed: true, priority: "confirmed", region: "pudong", tab: "shop", category: "SHOP / SOUVENIR", area: "LUJIAZUI",
+  { id: "gs-disney-store-lujiazui", listed: false, priority: "confirmed", region: "pudong", tab: "shop", category: "SHOP / SOUVENIR", area: "LUJIAZUI",
     name: "Shanghai Disney Store (Lujiazui Flagship)", name_zh: "上海迪士尼旗舰店（陆家嘴店）", title: "디즈니 스토어 루자쭈이", title_zh: "上海迪士尼旗舰店（陆家嘴店）",
     address: "上海市浦东新区丰和路180号", hours: "10:00–22:00",
     note: "동방명주 바로 앞의 디즈니 공식 플래그십 스토어. 디즈니랜드에 가지 않아도 캐릭터 인형 · 상하이 한정 굿즈를 살 수 있습니다.",
@@ -715,7 +716,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["디즈니 스토어", "디즈니스토어", "Disney Store", "迪士尼", "린나벨", "디즈니 인형"], image_status: "pending",
     sources: ["https://hk.trip.com/travel-guide/shops/shanghai/disney-store-20952161/", "http://www.mafengwo.cn/poi/9009560.html"],
     posts: ["https://www.instagram.com/reel/DdtVvl2uxJk/"] },
-  { id: "gs-prada-rong-zhai", listed: true, priority: "confirmed", region: "jingan", tab: "see", tabs: ["see", "eat"], category: "SEE / CAFE", area: "NANJING WEST · JING'AN",
+  { id: "gs-prada-rong-zhai", listed: false, priority: "confirmed", region: "jingan", tab: "see", tabs: ["see", "eat"], category: "SEE / CAFE", area: "NANJING WEST · JING'AN",
     name: "Prada Rong Zhai", name_zh: "荣宅", amap_keyword: "Prada荣宅 陕西北路186号", title: "프라다 룽자이", title_zh: "荣宅 · Mi Shang Prada Rong Zhai",
     address: "上海市静安区陕西北路186号", hours: "저택: 화–목 · 일 10:00–18:00, 금 · 토 10:00–22:00, 월 휴관 / 2층 Mi Shang 카페 · 레스토랑: 매일 10:00–22:00",
     note: "1918년 '밀가루 왕' 룽쭝징의 저택을 프라다가 복원한 전시 공간. 2층에 왕가위 감독이 꾸민 카페 · 레스토랑 Mi Shang Prada Rong Zhai가 있습니다.",
@@ -723,7 +724,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["프라다", "룽자이", "롱자이", "Prada", "Mi Shang", "迷上PRADA荣宅"], image_status: "pending",
     sources: ["https://www.prada.com/hk/zh/store-locator/china-mainland/mi_shang_prada_rong_zhai/PC02", "https://www.smartshanghai.com/venue/15301/rong_zhai_residence_shaanxi_bei_lu"],
     posts: ["https://www.instagram.com/p/DXnkv9iEz5I/", "https://www.instagram.com/reel/Dc-7oSBh1JR/"] },
-  { id: "gs-siji-minfu-citic", listed: true, priority: "confirmed", region: "jingan", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING WEST · JING'AN",
+  { id: "gs-siji-minfu-citic", listed: false, priority: "confirmed", region: "jingan", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "NANJING WEST · JING'AN",
     name: "Peking Chamber · Siji Minfu (CITIC Square)", name_zh: "四季民福烤鸭店（中信泰富店）", title: "사계민복", title_zh: "四季民福烤鸭店（中信泰富店）",
     address: "上海市静安区南京西路1168号 中信泰富广场 4楼", hours: "월–목 10:30–21:30, 금–일 10:30–22:30",
     note: "베이징에서 온 베이징덕 체인의 난징시루 지점. 테이블 옆에서 오리를 썰어 줍니다.",
@@ -731,7 +732,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["사계민복", "쓰지민푸", "四季民福", "Peking Chamber", "베이징덕"], image_status: "pending",
     sources: ["https://www.smartshanghai.com/venue/34334/peking_chamber_citic_plaza"],
     posts: ["https://www.instagram.com/reel/DfGTy-eTO8G/"] },
-  { id: "gs-nudake-huaihai", listed: true, priority: "confirmed", region: "xintiandi", tab: "eat", eatType: "cafe", category: "CAFE / DESSERT", area: "XINTIANDI",
+  { id: "gs-nudake-huaihai", listed: false, priority: "confirmed", region: "xintiandi", tab: "eat", eatType: "cafe", category: "CAFE / DESSERT", area: "XINTIANDI",
     name: "NUDAKE (Haus Nowhere Shanghai)", name_zh: "NUDAKE（淮海中路店）", amap_keyword: "HAUS NOWHERE 淮海中路798号", title: "누데이크", title_zh: "NUDAKE · HAUS NOWHERE",
     address: "上海市黄浦区淮海中路798号", hours: "",
     note: "젠틀몬스터 복합 매장 HAUS NOWHERE 1층의 디저트 카페. 크루아상 덤벨 같은 '빵 헬스장' 설치물로 유명합니다.",
@@ -739,7 +740,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["누데이크", "NUDAKE", "하우스 노웨어", "HAUS NOWHERE", "젠틀몬스터", "Gentle Monster"], image_status: "pending",
     sources: ["https://www.citynewsservice.cn/articles/cns/city-news/cutting-edge-fashion-brands-bring-first-stores-to-shanghai-znx5opm5", "https://uk.trip.com/restaurant/china/shanghai/detail/nudake-oyster-bar-97419341"],
     posts: ["https://www.instagram.com/reel/DaVAtHmz2Aq/"] },
-  { id: "gs-metal-hands-yongjia", listed: true, priority: "confirmed", region: "xuhui", tab: "eat", eatType: "cafe", category: "CAFE", area: "YONGKANG · XUHUI",
+  { id: "gs-metal-hands-yongjia", listed: false, priority: "confirmed", region: "xuhui", tab: "eat", eatType: "cafe", category: "CAFE", area: "YONGKANG · XUHUI",
     name: "Metal Hands (Yongjia Road)", name_zh: "铁手咖啡制造局Metal Hands（永嘉路店）", amap_keyword: "Metal Hands 永嘉路37号", title: "메탈핸즈", title_zh: "铁手咖啡 Metal Hands（永嘉路店）",
     address: "上海市徐汇区永嘉路37号", hours: "매일 08:00–19:00 (SmartShanghai 기준 · 자료마다 다름)",
     note: "베이징에서 시작한 스페셜티 커피 브랜드. 달걀 프라이 모양 라테와 '더티(Dirty)'가 대표 메뉴입니다.",
@@ -747,7 +748,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["메탈핸즈", "메탈 핸즈", "Metal Hands", "铁手咖啡", "더티커피"], image_status: "pending",
     sources: ["https://www.smartshanghai.com/venue/34767/metal_hands_yongjia_lu"],
     posts: ["https://www.instagram.com/reel/Da44De5yVgL/", "https://www.instagram.com/p/DdOkGA1D4bj/"] },
-  { id: "gs-laojishi-tianping", listed: true, priority: "confirmed", region: "wukang-anfu", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "WUKANG · ANFU",
+  { id: "gs-laojishi-tianping", listed: false, priority: "confirmed", region: "wukang-anfu", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "WUKANG · ANFU",
     name: "Jesse · Lao Jishi (Tianping Road)", name_zh: "老吉士（天平路店）", title: "라오지스", title_zh: "老吉士（天平路店）",
     address: "上海市徐汇区天平路41号", hours: "매일 11:00–14:30, 17:00–21:30",
     note: "1990년 문을 연 상하이 가정식(本帮菜) 원조 지점. 홍소육(红烧肉) · 파기름 생선머리 · 지스 볶음밥이 대표 메뉴입니다.",
@@ -755,7 +756,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["라오지스", "老吉士", "Jesse", "홍소육", "红烧肉"], image_status: "pending",
     sources: ["https://www.smartshanghai.com/venue/4669/Jesse_(Tianping_Lu)_shanghai"],
     posts: ["https://www.instagram.com/reel/Dfs4M24BlL6/", "https://www.instagram.com/reel/DfGTy-eTO8G/", "https://www.instagram.com/p/DVx1DNwjy3F/"] },
-  { id: "gs-dongbei-siji-huaihai", listed: true, priority: "confirmed", region: "wukang-anfu", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "WUKANG · ANFU",
+  { id: "gs-dongbei-siji-huaihai", listed: false, priority: "confirmed", region: "wukang-anfu", tab: "eat", eatType: "restaurant", category: "RESTAURANT", area: "WUKANG · ANFU",
     name: "Dongbei Four Seasons Dumpling King (Huaihai Road)", name_zh: "东北四季饺子王（淮海中路店）", title: "동북사계교자왕", title_zh: "东北四季饺子王（淮海中路店）",
     address: "上海市徐汇区淮海中路1791号", hours: "11:00–15:00, 17:00–23:00 (2026 방문기 기준)",
     note: "우캉맨션 근처의 동북식 물만두 집. 꿔바로우(锅包肉) · 지싼셴(地三鲜)도 함께 많이 시킵니다.",
@@ -763,7 +764,7 @@ const GUIDE_SPOT_DRAFTS = [
     aliases: ["동북사계교자왕", "사계교자", "东北四季饺子王", "물만두", "饺子", "꿔바로우"], image_status: "pending",
     sources: ["https://www.trvlogue.com/en/shanghai-mapo-tofu-restaurant", "https://www.smartshanghai.com/venue/5574/Dongbei_Four_Seasons_Dumpling_King_Huaihai_Xi_Lu"],
     posts: ["https://www.instagram.com/reel/DeWGaHYS7zt/"] },
-  { id: "gs-fufu-shanghai", listed: true, priority: "confirmed", region: "wukang-anfu", tab: "shop", category: "SHOP / FOOD", area: "WUKANG · ANFU",
+  { id: "gs-fufu-shanghai", listed: false, priority: "confirmed", region: "wukang-anfu", tab: "shop", category: "SHOP / FOOD", area: "WUKANG · ANFU",
     name: "FUFU Shanghai", name_zh: "FUFU上海", title: "푸푸 상하이", title_zh: "FUFU上海",
     address: "上海市徐汇区东湖路30号", hours: "",
     note: "옛 어린이집 부지를 바꾼 정원형 복합 공간. 브랜드 첫 매장 · 플래그십과 식당이 계단 · 연결 통로로 이어져 있습니다.",
