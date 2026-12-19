@@ -523,7 +523,6 @@ const ORGS = [
     visitDate: "2026-12-28",
     slot: "오후",
     status: "confirmed",
-    visitPlace: "tbd",   // v0.12.0 — 실제 방문 장소 미확정: address는 기관 공식 주소(참고용)
     name_en: "Nona Biosciences",
     name_zh: "诺纳生物",
     type: "항체 기반 바이오의약품 발굴·전임상 연구 서비스 기업",
@@ -549,7 +548,7 @@ const ORGS = [
     keywords: ["Idea to IND", "Harbour Mice®", "Antibody Screening", "Antibody Engineering", "Bispecific / Multispecific", "ADC"],
     notes: [
       "모회사 Harbour BioMed와 같은 일정(12/28 오후)으로 방문합니다. 공식 일정표 표기는 'Nona Biosciences/Harbour BioMed'이며, 두 회사는 같은 Harbour Mice® 플랫폼을 사용합니다.",
-      "두 회사의 공식 주소가 서로 다릅니다(Nona: 푸둥 차이룬로 · Harbour BioMed: 쉬후이 펑린로). 아래 주소는 참고용이며, 정확한 방문 장소는 추후 안내합니다.",
+      "두 회사의 주소가 서로 다릅니다(Nona: 푸둥 차이룬로 · Harbour BioMed: 쉬후이 펑린로). 각 기관 카드에는 해당 기관의 주소를 표시합니다.",
       "같은 날 저녁 Nona Biosciences · Harbour BioMed 관계자가 참석 예정인 산학협력 교류 간담회가 있습니다.",
       "중문 주소는 공식 홈페이지에서 확인되지 않았습니다. 영문 주소는 Harbour BioMed 공식 연락처 페이지와 같습니다.",
     ],
@@ -569,7 +568,6 @@ const ORGS = [
     visitDate: "2026-12-28",
     slot: "오후",
     status: "confirmed",
-    visitPlace: "tbd",   // v0.12.0 — 실제 방문 장소 미확정: address는 기관 공식 주소(참고용)
     name_en: "Harbour BioMed",
     name_zh: "和铂医药",
     type: "항체 치료제 개발 바이오제약 기업 (HKEX: 02142)",
@@ -596,7 +594,7 @@ const ORGS = [
     ],
     keywords: ["Harbour Mice®", "HCAb", "HBICE®", "HCAb PLUS™", "Immunology", "Oncology"],
     notes: [
-      "100% 자회사 Nona Biosciences와 같은 일정(12/28 오후)으로 방문합니다. 아래 주소는 기관 공식 주소(참고용)이며, 정확한 방문 장소는 추후 안내합니다.",
+      "100% 자회사 Nona Biosciences와 같은 일정(12/28 오후)으로 방문합니다.",
     ],
     address: "6F, Tower B, Fenglin International Phase I, No. 388 Fenglin Road, Xuhui District, Shanghai, China",
     address_zh: "上海市徐汇区枫林路388号枫林国际一期B座6楼",
@@ -713,7 +711,6 @@ const ORGS = [
     visitDate: "2026-12-30",
     slot: "오전",
     status: "confirmed",
-    visitPlace: "tbd",   // v0.12.0 — 실제 방문 장소 미확정: address는 기관 공식 주소(참고용)
     name_en: "SS&C Intralinks (Greater China Team)",
     name_zh: "SS&C Intralinks",
     type: "금융 거래용 보안 데이터 공유(가상 데이터룸) 핀테크 기업",
@@ -735,7 +732,7 @@ const ORGS = [
     keywords: ["Virtual Data Room", "M&A Due Diligence", "Capital Markets", "Alternative Investments", "FinTech"],
     notes: [
       "공식 일정표의 방문 대상 표기는 'SS&C Intralinks Greater China Team'입니다.",
-      "아래 주소는 SS&C 상하이 사무소(항셍은행타워 15층) 주소(참고용)입니다. 정확한 방문 장소는 추후 안내합니다.",
+      "아래 주소는 SS&C 상하이 사무소(항셍은행타워 15층) 주소입니다.",
     ],
     address: "15F, Hang Seng Bank Tower, No. 1000 Lujiazui Ring Road, Shanghai",
     address_zh: "",
@@ -869,11 +866,11 @@ const ITINERARY = [
     label: "Day 1",
     status: "confirmed",
     title: "상하이 도착 · 탐방 준비",
-    summary: "항공 이동 · 호텔 체크인 및 조별 사전활동 → 탐방 준비회의 (단체 석식)",
-    officialSchedule: { status: "confirmed", note: "항공 → 호텔 체크인 및 조별 사전활동 → 사전보고서 검토 및 방문기관별 탐방 준비회의" },
+    summary: "항공 이동 · 호텔 체크인 → 탐방 준비회의 (단체 석식)",
+    officialSchedule: { status: "confirmed", note: "항공 → 호텔 체크인 → 사전보고서 검토 및 방문기관별 탐방 준비회의" },
     items: [
       { slot: null, title: "항공 이동 · 상하이 도착", type: "TRAVEL", kind: null },
-      { slot: "오후", title: "호텔 체크인 및 조별 사전활동", type: "HOTEL", kind: "group" },
+      { slot: "오후", title: "호텔 체크인", type: "HOTEL", kind: "group" },
       { slot: "저녁", title: "사전보고서 검토 및 방문기관별 탐방 준비회의 (단체 석식)", type: "MEAL", kind: "group", venueNote: "장소는 MY TRIP에서 확인" },
     ],
   },

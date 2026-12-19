@@ -110,16 +110,16 @@ function injectHeroGraphics() {
 // v0.5 구조(TOP_NAV_SETS/BOTTOM_NAV_SETS/Demo Persona)는 더 이상 필요하지 않아
 // 제거했습니다 — 모든 방문자가 같은 5개 메뉴를 봅니다.
 const NAV_ITEMS = [
-  { id: "home", label: "홈", short: "홈", href: "index.html", icon: "home" },
-  { id: "itinerary", label: "일정", short: "일정", href: "itinerary.html", icon: "route" },
-  { id: "guide", label: "상하이 가이드", short: "가이드", href: "guide.html", icon: "pin" },
-  { id: "prep", label: "출국 준비", short: "준비", href: "prep.html", icon: "prep" },
+  { id: "home", label: "Home", href: "index.html", icon: "home" },
+  { id: "itinerary", label: "Schedule", href: "itinerary.html", icon: "route" },
+  { id: "guide", label: "Shanghai Guide", href: "guide.html", icon: "pin" },
+  { id: "prep", label: "Prep", href: "prep.html", icon: "prep" },
   // v0.10 — 여행 중 바로 쓰는 중국어 회화(정적 페이지, 서버 요청 없음).
-  { id: "phrases", label: "중국어 회화", short: "회화", href: "phrases.html", icon: "chat" },
+  { id: "phrases", label: "중국어 회화", href: "phrases.html", icon: "chat" },
   // v0.6.2 — My Trip은 더 이상 내부 게이트웨이 페이지(my-trip.html, 삭제됨)를
   // 거치지 않습니다. 클릭하면 goToPrivatePortal()이 participantPortalUrl()로 같은
   // 탭에서 바로 이동시킵니다(portalLink: true로 표시, renderNav()에서 처리).
-  { id: "my-trip", label: "My Trip", short: "My Trip", href: "#", icon: "crew", portalLink: true },
+  { id: "my-trip", label: "My Trip", href: "#", icon: "crew", portalLink: true },
 ];
 // v0.6.3 — config.js에 붙여넣은 URL에 앞뒤 공백/줄바꿈이 섞여 들어와도(복사-붙여넣기
 // 시 흔한 실수) 항상 trim()된 값을 반환합니다. participantPortalUrl 값은 여전히
@@ -197,11 +197,11 @@ function renderNav() {
 // ---------- 상태 태그 (DEMO / TBD / CONFIRMED / SAMPLE — 작은 배지) ----------
 function statusBadge(status) {
   const map = {
-    confirmed: { label: "확정", cls: "tag--confirmed" },
-    candidate: { label: "후보", cls: "tag--candidate" },
-    tbd: { label: "미정", cls: "tag--tbd" },
-    demo: { label: "예시", cls: "tag--demo" },
-    sample: { label: "예시", cls: "tag--sample" },
+    confirmed: { label: "CONFIRMED", cls: "tag--confirmed" },
+    candidate: { label: "CANDIDATE", cls: "tag--candidate" },
+    tbd: { label: "TBD", cls: "tag--tbd" },
+    demo: { label: "DEMO", cls: "tag--demo" },
+    sample: { label: "SAMPLE", cls: "tag--sample" },
   };
   const s = map[status] || map.tbd;
   return `<span class="tag ${s.cls}">${s.label}</span>`;

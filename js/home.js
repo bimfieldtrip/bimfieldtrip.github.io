@@ -46,13 +46,13 @@ function heroForPhase(phase) {
     const today = toDateOnly(new Date());
     const start = parseISODate(TRIP_CONFIG.startDate);
     const dday = diffDays(today, start);
-    return heroShell("2026.12.27 – 12.31 · 상하이 현장학습", [
+    return heroShell("BIO EXPEDITION · DEC 27–31", [
       { text: "KAIST BIM" },
       { text: "SHANGHAI", accent: true },
       { text: "FIELD TRIP 2026" },
     ], `
       <div class="hero__route">SEOUL (ICN) &rarr; SHANGHAI (PVG)</div>
-      <div class="dday"><span class="dday__num">D&minus;${dday > 0 ? dday : 0}</span><span class="dday__label">출발까지</span></div>
+      <div class="dday"><span class="dday__num">D&minus;${dday > 0 ? dday : 0}</span><span class="dday__label">Departure</span></div>
     `);
   }
   if (phase.type === "day") {
@@ -64,7 +64,7 @@ function heroForPhase(phase) {
       <div class="status-strip"><span class="status-strip__dot"></span>ON FIELD &middot; ${dayObj.label.toUpperCase()}</div>
     `);
   }
-  return heroShell("상하이 현장학습 · 마무리", [
+  return heroShell("BIO EXPEDITION · WRAP-UP", [
     { text: "MISSION" },
     { text: "COMPLETE", accent: true },
   ], `
@@ -79,7 +79,7 @@ function shortDayTitle(day) {
 
 function tripAtGlanceHtml() {
   return `
-    <div class="manifest-title"><span class="manifest-title__num">01</span>일정 한눈에 보기<span class="manifest-title__line"></span></div>
+    <div class="manifest-title"><span class="manifest-title__num">01</span>TRIP AT A GLANCE<span class="manifest-title__line"></span></div>
     <div class="grid grid--2 glance-grid">
       ${ITINERARY.map((day) => `
         <div class="card glance-card">
@@ -99,7 +99,7 @@ function tripAtGlanceHtml() {
 // goToPrivatePortal()(main.js)로 participantPortalUrl()에 바로 이동합니다.
 function myTripCtaHtml() {
   return `
-    <div class="manifest-title"><span class="manifest-title__num">02</span>MY TRIP · 내 일정<span class="manifest-title__line"></span></div>
+    <div class="manifest-title"><span class="manifest-title__num">02</span>MY TRIP<span class="manifest-title__line"></span></div>
     <a class="card is-hoverable" href="#" onclick="goToPrivatePortal(event)">
       <h3 style="margin-bottom:4px;">Private Participant Portal 바로가기</h3>
       <p class="text-muted mt-0" style="margin-bottom:0;">실제 일정 · 숙소 · 체크인 · Taxi Team 정보는 로그인 후 확인합니다.</p>

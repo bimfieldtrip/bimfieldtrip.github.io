@@ -1,4 +1,11 @@
-# Shanghai Field Trip Hub — v0.14.0 · 모바일 가독성 개편 · 공통 글꼴 (2026-12-19)
+# Shanghai Field Trip Hub — v0.14.1 · 영문 UI 복원 · SCHEDULE 표 정리 (2026-12-19)
+
+## 🔧 v0.14.1 — 영문 UI 복원 · SCHEDULE 표 정리 · 12/27 일정 · 방문기관 주소 (2026-12-19)
+
+- 메뉴(Home · Schedule · Shanghai Guide · Prep · 중국어 회화 · My Trip), 상단 띠, 페이지 kicker, HOME 섹션 제목(TRIP AT A GLANCE · MY TRIP), D-day 라벨(Departure), 상태 태그(CONFIRMED 등)를 v0.13 영문 UI로 복원. 한국어 본문 · Pretendard · 모바일 가독성은 유지.
+- SCHEDULE 전체 일정표 · 상세 일정: 카드 왼쪽 강조선과 카테고리 배경색 제거, 흰 배경 + 얇은 테두리, 일정 종류는 작은 컬러 태그로만 구분.
+- 12/27 '호텔 체크인 및 조별 사전활동' → '호텔 체크인'(HOME 요약 · 일정표 · 상세 공통).
+- 방문기관: '방문 장소 추후 안내' · '기관 공식 주소 · 참고용' 문구 삭제(`visitPlace: "tbd"` 제거), 확인된 기관 주소를 방문지 주소로 표기. Nona · Harbour BioMed는 각 기관 주소를 따로 표시(공동 프로그램 장소는 단정하지 않음). 12/28 · 29 저녁 간담회 장소 미정 안내와 단체 석식 비공개는 유지.
 
 ## 📱 v0.14.0 — 모바일 우선 GUIDE · PREP 개편, 전체 페이지 글꼴 · 스타일 통일
 
