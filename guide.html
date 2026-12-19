@@ -43,8 +43,12 @@
     <div class="manifest-title"><span class="manifest-title__num">SEARCH</span><span id="search-result-count"></span><span class="manifest-title__line"></span></div>
     <div class="guide-grid" id="search-root"></div>
     <div id="search-extra-wrap" hidden>
-      <div class="manifest-title"><span class="manifest-title__num">EAT</span>맛집 더 보기<span class="manifest-title__line"></span></div>
+      <div class="manifest-title"><span class="manifest-title__num">MORE</span>장소 더 보기<span class="manifest-title__line"></span></div>
       <div class="xe-list" id="search-extra-root"></div>
+    </div>
+    <div id="search-brand-wrap" hidden>
+      <div class="manifest-title"><span class="manifest-title__num">BRAND</span>브랜드 · 배달 추천<span class="manifest-title__line"></span></div>
+      <div class="brand-list" id="search-brand-root"></div>
     </div>
     <div id="search-souvenir-wrap" hidden>
       <div class="manifest-title"><span class="manifest-title__num">SOUVENIRS</span>기념품<span class="manifest-title__line"></span></div>
@@ -96,9 +100,17 @@
       <div class="souv" id="souvenir-root"></div>
     </details>
   </section>
+
+  <!-- 04 · 브랜드 · 배달 추천 (v0.13.1 — 지점을 특정하지 않는 체인) -->
+  <section id="guide-brands" class="guide-souvenirs">
+    <details class="guide-fold" id="brand-fold">
+      <summary class="manifest-title"><span class="manifest-title__num">04</span><span>브랜드 · 배달 추천<span class="souv-title-en"> · CHAINS &amp; DELIVERY</span></span><span class="manifest-title__line"></span></summary>
+      <div class="gbrand" id="brand-root"></div>
+    </details>
+  </section>
 </main>
 
-<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.13.0 · SHANGHAI GUIDE</footer>
+<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.13.1 · SHANGHAI GUIDE</footer>
 <nav class="bottom-nav" data-bottom-nav aria-label="주요 메뉴 (모바일)"></nav>
 
 <script src="js/config.js"></script>
@@ -778,8 +790,9 @@
     });
   }
 
-  // ---------- v0.11.7 · 추가 맛집 (사진 카드 없이 정보형 목록) ----------
+  // ---------- v0.11.7 · 추가 장소 (사진 카드 없이 정보형 목록) ----------
   // GUIDE_SPOT_DRAFTS 중 listed: true 인 곳만. 기존 사진 카드 그리드와 지역 지도(핀)는 건드리지 않습니다.
+  // v0.13.1 — 음식뿐 아니라 관광 · 카페 · 쇼핑도 담고, 카테고리 필터를 따릅니다. 영업시간 · 팁 · 출처(확인 자료 · 원 게시물)를 표시합니다.
   const EXTRA_EATS = typeof GUIDE_SPOT_DRAFTS !== "undefined" ? GUIDE_SPOT_DRAFTS.filter((d) => d.listed) : [];
   function extraById(id) { return EXTRA_EATS.find((d) => d.id === id); }
   function extraEatsIn(region) { return EXTRA_EATS.filter((d) => d.region === region.key); }
@@ -795,22 +808,33 @@
         ${guideTitleHtml(d)}
         ${d.note ? `<div class="guide-card__note">${d.note}</div>` : ""}
         ${d.address ? `<div class="guide-card__addr">${icon("pin")} ${d.address}</div>` : ""}
+        ${d.hours ? `<div class="xe-item__meta"><b>HOURS</b>${d.hours}</div>` : ""}
+        ${d.tip ? `<div class="xe-item__meta"><b>TIP</b>${d.tip}</div>` : ""}
         <div class="xe-item__actions">
           ${mapUrl ? `<a class="btn btn--sm" href="${mapUrl}" target="_blank" rel="noopener">${icon("pin")}<span>高德地图</span></a>` : ""}
           ${d.name_zh ? `<button class="copy-btn copy-btn--sm" type="button" data-copy="${escapeAttr(d.name_zh)}">${icon("copy")}<span>NAME</span></button>` : ""}
           ${d.address ? `<button class="copy-btn copy-btn--sm" type="button" data-copy="${escapeAttr(d.address)}">${icon("copy")}<span>ADDRESS</span></button>` : ""}
         </div>
+        ${xeSourceHtml(d)}
         ${inSearch ? `<a class="xe-item__go" href="#spot=${escapeAttr(d.id)}">${region ? region.short : ""} 지역 목록에서 보기 →</a>` : ""}
       </article>`;
   }
+  function xeSourceHtml(d) {
+    const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "link"; } };
+    const verify = (d.sources || []).map((u) => `<a href="${escapeAttr(u)}" target="_blank" rel="noopener noreferrer">${escapeAttr(host(u))}</a>`);
+    const posts = (d.posts || []).map((u, i) => `<a href="${escapeAttr(u)}" target="_blank" rel="noopener noreferrer">게시물${(d.posts.length > 1) ? " " + (i + 1) : ""}</a>`);
+    if (!verify.length && !posts.length) return "";
+    return `<div class="xe-item__src">${verify.length ? "확인: " + verify.join(" · ") : ""}${verify.length && posts.length ? " / " : ""}${posts.length ? "후기: " + posts.join(" · ") : ""}</div>`;
+  }
   function renderExtraEats(region) {
     const root = document.getElementById("region-extra-root");
-    const list = region ? extraEatsIn(region) : [];
-    const show = list.length && (activeCat === "all" || activeCat === "eat");
+    const all = region ? extraEatsIn(region) : [];
+    const list = all.filter((d) => activeCat === "all" || spotCats(d).includes(activeCat));
+    const show = list.length > 0;
     root.innerHTML = show ? `
-      <section class="xe" aria-label="맛집 더 보기">
-        <div class="xe__head"><h3 class="xe__title">맛집 더 보기</h3><span class="xe__count">${list.length}곳</span></div>
-        <p class="xe__note">위치는 각 항목의 高德地图 버튼으로 확인하세요. 지역 지도 핀에는 표시하지 않았습니다.</p>
+      <section class="xe" aria-label="장소 더 보기">
+        <div class="xe__head"><h3 class="xe__title">장소 더 보기</h3><span class="xe__count">${list.length}곳</span></div>
+        <p class="xe__note">사진 없이 정보만 모은 목록입니다. 위치는 각 항목의 高德地图 버튼으로 확인하세요(지역 지도 핀에는 표시하지 않음).</p>
         <div class="xe-list">${list.map((d) => extraEatHtml(d)).join("")}</div>
       </section>` : "";
   }
@@ -829,7 +853,7 @@
     if (!region) { sec.hidden = true; return; }
     sec.hidden = false;
     const list = spotsInRegion(region);
-    const c = catCounts(list);
+    const c = catCounts(list.concat(extraEatsIn(region))); // v0.13.1: 장소 더 보기 항목도 필터 개수에 포함
     document.getElementById("region-kicker").textContent = "AREA · " + list.length + "곳";
     document.getElementById("region-title").textContent = region.name_ko;
     document.getElementById("region-en").textContent = region.name_en;
@@ -845,7 +869,7 @@
     const shown = numbered.filter(({ s }) => activeCat === "all" || spotCats(s).includes(activeCat));
     document.getElementById("region-root").innerHTML = shown.length
       ? shown.map(({ s, n }) => guideCardHtml(s, n)).join("")
-      : emptyBoxHtml("이 지역에는 해당 카테고리의 장소가 없습니다.");
+      : (extraEatsIn(region).some((d) => spotCats(d).includes(activeCat)) ? "" : emptyBoxHtml("이 지역에는 해당 카테고리의 장소가 없습니다."));
     renderExtraEats(region);
 
     const idx = GUIDE_REGIONS.indexOf(region);
@@ -895,7 +919,7 @@
     return [item.name, item.note, c.title, c.orig].filter(Boolean).join(" ").toLowerCase().includes(searchQuery);
   }
   function souvWhereHtml(c) {
-    const shops = (c.shops || []).map((id) => spotById(id)).filter(Boolean);
+    const shops = (c.shops || []).map((id) => spotById(id) || extraById(id)).filter(Boolean); // v0.13.1: 장소 더 보기 항목도 연결
     if (shops.length) {
       return `<div class="sv-where">${icon("pin")}<div>${shops.map((s) => `<a href="#spot=${escapeAttr(s.id)}">${escapeAttr(guideDisplayTitle(s))}</a>`).join("<i>·</i>")}</div></div>`;
     }
@@ -952,17 +976,7 @@
           <p class="sv-tip__faint">호텔의 중국어 주소와 수령 가능 여부를 먼저 확인하세요. 호텔에 따라 프런트나 지정 장소에서 물건을 수령해야 할 수 있습니다. 배달 가능 지역, 상품, 비용 및 주문 가능 여부는 상황에 따라 달라집니다.</p>
         </div>
       </details>
-      <details class="sv-tip">
-        <summary><span class="sv-tip__label">TIP</span>🧋 어디서나 보이는 차음료 · 간식 체인</summary>
-        <div class="sv-tip__body">
-          <p>상하이 곳곳에 지점이 있는 체인이라, 따로 찾아가기보다 동선 근처 매장을 이용하면 됩니다.</p>
-          <ul>
-            <li><b>차음료</b> 喜茶 HEYTEA(헤이티) · 霸王茶姬 CHAGEE(차지) · 茶百道(차바이다오) · 古茗(구밍) · 沪上阿姨 AUNTEA JENNY(후상아이) · 阿嬷手作(아마수작) · 蜜雪冰城 MIXUE(미쉐)</li>
-            <li><b>간식</b> 莉莲蛋挞 Lillian Bakery(에그타르트) · 泸溪河(중식 과자·베이커리) · 袁记云饺(물만두·완탕)</li>
-          </ul>
-          <p class="sv-tip__faint">동행자 참고용으로 모은 목록입니다. 메뉴·가격·영업시간은 지점마다 다르니 매장에서 확인하세요. 沪上阿姨와 阿嬷手作는 서로 다른 브랜드입니다.</p>
-        </div>
-      </details>
+      <p class="sv-note" style="margin-top:8px;">🧋 어디서나 보이는 차음료 · 간식 · 배달 체인은 아래 <a href="#brands">04 브랜드 · 배달 추천</a>에 모았습니다.</p>
       ${SOUV_GROUPS.map((g) => {
         const list = SOUV_CARDS.filter((c) => c.group === g.key && (c.photo || c.photos));
         return list.length ? `
@@ -974,22 +988,58 @@
       ${souvMemoHtml(memo)}`;
   }
 
+  // ---------- 04 · 브랜드 · 배달 추천 (v0.13.1) ----------
+  const BRANDS = typeof GUIDE_BRANDS !== "undefined" ? GUIDE_BRANDS : [];
+  function brandItemHtml(b) {
+    const posts = (b.posts || []).map((u, i) => `<a href="${escapeAttr(u)}" target="_blank" rel="noopener noreferrer">게시물${b.posts.length > 1 ? " " + (i + 1) : ""}</a>`).join(" · ");
+    const zh = b.name_zh && !/·/.test(b.name_zh) ? b.name_zh : "";
+    return `
+      <article class="brand-item">
+        <div><span class="brand-item__name">${escapeAttr(b.name)}</span>${b.name_zh ? `<span class="brand-item__zh" lang="zh-CN">${escapeAttr(b.name_zh)}</span>` : ""}</div>
+        <p class="brand-item__note">${escapeAttr(b.note)}</p>
+        ${b.branch ? `<p class="brand-item__note">${escapeAttr(b.branch)}</p>` : ""}
+        <div class="brand-item__tags">${(b.tags || []).map((t) => `<span class="brand-item__tag">${escapeAttr(t)}</span>`).join("")}${zh ? `<button class="copy-btn copy-btn--sm" type="button" data-copy="${escapeAttr(zh)}">${icon("copy")}<span>NAME</span></button>` : ""}</div>
+        ${posts ? `<div class="brand-item__src">후기: ${posts}</div>` : ""}
+      </article>`;
+  }
+  function renderBrands() {
+    const root = document.getElementById("brand-root");
+    if (!root) return;
+    if (!BRANDS.length) { document.getElementById("guide-brands").hidden = true; return; }
+    const groups = typeof GUIDE_BRAND_GROUPS !== "undefined" ? GUIDE_BRAND_GROUPS : [{ key: "", label: "", en: "" }];
+    root.innerHTML = `
+      <p class="brand__note">지점이 많아 따로 찾아가기보다 동선 근처 매장이나 메이투안 배달로 이용하는 체인입니다. 매장은 NAME을 복사해 Amap에서 근처 지점으로 검색하세요. 배달 주문 방법은 <a href="prep.html#prep-app-tips">PREP 10 앱 실전 팁</a>을 참고하세요.</p>
+      ${groups.map((g) => {
+        const list = BRANDS.filter((b) => (b.group || "") === g.key);
+        return list.length ? `<section class="brand__group" aria-label="${escapeAttr(g.label)}"><h3 class="brand__group-title">${g.label}</h3><div class="brand-list">${list.map(brandItemHtml).join("")}</div></section>` : "";
+      }).join("")}
+      <p class="brand__faint">메뉴 · 가격 · 영업시간 · 배달 가능 여부는 지점마다 다릅니다. 할인 행사 정보는 넣지 않았습니다.</p>`;
+  }
+  function brandMatches(b) {
+    return [b.name, b.name_zh, b.note, (b.tags || []).join(" ")].join(" ").toLowerCase().includes(searchQuery);
+  }
+
   // ---------- 검색 (모든 지역 가로질러) ----------
   function renderSearch() {
     const on = !!searchQuery;
     document.getElementById("guide-search-results").hidden = !on;
     document.getElementById("guide-overview").hidden = on;
     document.getElementById("guide-souvenirs").hidden = on;
+    const brandSec = document.getElementById("guide-brands");
+    if (brandSec) brandSec.hidden = on || !BRANDS.length;
     document.getElementById("region-detail").hidden = on || !activeRegionKey;
     if (!on) return;
     const spots = GUIDE_SPOTS.filter(matchesSearch);
     const extras = EXTRA_EATS.filter(matchesSearch);
     const souv = GUIDE_SOUVENIRS.filter(souvenirMatches);
     const souvNew = SOUV_CARDS.filter((c) => c.isNew && [c.title, c.orig].join(" ").toLowerCase().includes(searchQuery));
-    document.getElementById("search-result-count").textContent = "검색 결과 " + spots.length + "곳" + (extras.length ? " · 맛집 더 보기 " + extras.length : "") + (souv.length + souvNew.length ? " · 기념품 " + (souv.length + souvNew.length) : "");
-    document.getElementById("search-root").innerHTML = spots.length ? spots.map((s) => guideCardHtml(s)).join("") : (extras.length ? "" : emptyBoxHtml("조건에 맞는 장소가 없습니다."));
+    const brands = BRANDS.filter(brandMatches);
+    document.getElementById("search-result-count").textContent = "검색 결과 " + spots.length + "곳" + (extras.length ? " · 장소 더 보기 " + extras.length : "") + (brands.length ? " · 브랜드 " + brands.length : "") + (souv.length + souvNew.length ? " · 기념품 " + (souv.length + souvNew.length) : "");
+    document.getElementById("search-root").innerHTML = spots.length ? spots.map((s) => guideCardHtml(s)).join("") : (extras.length || brands.length ? "" : emptyBoxHtml("조건에 맞는 장소가 없습니다."));
     document.getElementById("search-extra-wrap").hidden = !extras.length;
     document.getElementById("search-extra-root").innerHTML = extras.map((d) => extraEatHtml(d, true)).join("");
+    document.getElementById("search-brand-wrap").hidden = !brands.length;
+    document.getElementById("search-brand-root").innerHTML = brands.map(brandItemHtml).join("");
     document.getElementById("search-souvenir-wrap").hidden = !(souv.length + souvNew.length);
     document.getElementById("search-souvenir-root").innerHTML = souv.map((it) => {
       const c = souvCardFor(it);
@@ -1029,6 +1079,11 @@
       requestAnimationFrame(() => fold.scrollIntoView({ behavior: "smooth", block: "start" }));
       return;
     }
+    if (raw === "brands") { // v0.13.1
+      const fold = document.getElementById("brand-fold");
+      if (fold) { fold.open = true; requestAnimationFrame(() => fold.scrollIntoView({ behavior: "smooth", block: "start" })); }
+      return;
+    }
     if (raw === "see" || raw === "eat" || raw === "shop") pendingCat = raw; // 다음에 고르는 지역이 이 카테고리로 열림
     if (raw === "map" || raw === "see" || raw === "eat" || raw === "shop") {
       requestAnimationFrame(() => document.getElementById("guide-overview").scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -1039,6 +1094,7 @@
     renderOverviewMap();
     renderRegionGrid();
     renderSouvenirs();
+    renderBrands(); // v0.13.1
     handleHashRoute();
     document.querySelectorAll("[data-region-back]").forEach((b) => b.addEventListener("click", () => {
       document.getElementById("guide-overview").scrollIntoView({ behavior: "smooth", block: "start" });

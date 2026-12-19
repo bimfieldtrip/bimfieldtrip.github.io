@@ -112,9 +112,18 @@
       <div class="prep-tip-groups" id="local-tips-root"></div>
     </div>
   </details>
+
+  <!-- v0.13.1 신규 — 배달 · 지도 · 예약 · 정산 (여행자 후기 기반 실전 팁) -->
+  <details class="details-box details-box--category" id="prep-app-tips">
+    <summary><span class="manifest-title__num">10</span>앱 실전 팁 · 배달 · 지도 · 예약 · 정산<span class="manifest-title__line"></span></summary>
+    <div class="details-box__body">
+      <p class="text-muted" style="margin-bottom:12px; font-size:.86rem;">여행자들이 공유한 후기 중 자주 나온 팁을 모았습니다. 앱 화면과 메뉴 이름은 버전에 따라 다를 수 있습니다.</p>
+      <div class="grid grid--2" id="app-tips-root"></div>
+    </div>
+  </details>
 </main>
 
-<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.12.0 · PREP</footer>
+<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.13.1 · PREP</footer>
 <nav class="bottom-nav" data-bottom-nav aria-label="주요 메뉴 (모바일)"></nav>
 
 <script src="js/config.js"></script>
@@ -217,7 +226,7 @@
       </div>
     `;
     // v0.10 — BACKUP 결제 카드는 같은 디자인으로 여러 개(카카오페이 · 네이버페이)를 보여줍니다.
-    const backups = [p.backup, p.naverPay].filter(Boolean);
+    const backups = [p.backup, p.naverPay, p.cardAppQr].filter(Boolean); // v0.13.1: 카드사 앱 유니온페이 QR 추가
     document.getElementById("payment-backup-root").innerHTML = backups.map((b) => `
       <div class="card" style="border-color:var(--navy-500);">
         <div class="prep-card__head" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
@@ -228,6 +237,7 @@
           ${b.steps.map((s) => `<li>${s}</li>`).join("")}
         </ol>
         <p class="text-faint" style="margin-bottom:0; font-size:.82rem;">${b.note}</p>
+        ${b.source ? prepSourceHtml(b.source, b.checked) : ""}
       </div>
     `).join("");
   }
@@ -279,6 +289,7 @@
         ${item.steps ? `<ol class="prep-steps">${item.steps.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
         <p class="text-muted" style="margin-bottom:0; font-size:.88rem;">${item.note}</p>
         ${item.caution ? `<p class="prep-caution">${item.caution}</p>` : ""}
+        ${item.tips ? `<ul class="prep-mini-tips">${item.tips.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
       </div>
     `;
   }
@@ -404,6 +415,7 @@
       <div class="notice notice--private" style="margin-top:0;">${a.note}</div>
       ${prepStayNoticeHtml("prep-hotel-zh", "숙소 목적지 · 이동 경로", "택시 · DiDi 목적지로 넣을 숙소 중국어 이름 · 주소도 MY TRIP에서 확인해 휴대폰 메모 · 캡처로 저장해 두세요.")}
       <p class="prep-caution" style="margin:12px 2px;">${a.ehailing}</p>
+      ${a.departure ? `<div class="card" style="margin-top:12px;"><div style="font-weight:800; margin-bottom:6px;">${a.departure.title}</div><p class="text-muted" style="margin-bottom:0; font-size:.88rem;">${a.departure.body}</p>${prepSourceHtml(a.departure.source)}</div>` : ""}
       ${a.airports.map((ap, idx) => `
         <details class="details-box" style="margin-top:12px;" ${idx === 0 ? "open" : ""}>
           <summary>${ap.code} · ${ap.name} <span lang="zh-CN" class="text-faint" style="font-weight:600;">${ap.name_zh}</span></summary>
@@ -465,6 +477,27 @@
     `;
   }
 
+  // 10 앱 실전 팁 (v0.13.1) — 출처는 공개 인스타그램 게시물 링크(계정명)와 공식 페이지만 표시합니다.
+  function appTipCardHtml(t) {
+    const posts = (t.sources || []).map((s) => `<a href="${prepAttr(s.url)}" target="_blank" rel="noopener noreferrer">${prepAttr(s.label)} ↗</a>`).join(" · ");
+    return `
+      <div class="card">
+        <div class="prep-card__head" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <div style="font-weight:800;">${t.title}</div>
+          ${prepStatusBadge(t.status)}
+        </div>
+        ${t.steps ? `<ol class="prep-steps">${t.steps.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
+        ${t.phrase ? `<div class="prep-phrase"><p lang="zh-CN" class="prep-phrase__zh">${t.phrase.zh}</p><p class="prep-phrase__ko">${t.phrase.ko}</p>${prepCopyBtn(t.phrase.zh, "문구 복사")}</div>` : ""}
+        <p class="text-muted" style="margin-bottom:0; font-size:.86rem;">${t.note}</p>
+        ${t.source ? prepSourceHtml(t.source, t.checked) : ""}
+        ${posts ? `<p class="prep-src">여행자 후기: ${posts}</p>` : ""}
+      </div>`;
+  }
+  function renderAppTips() {
+    const root = document.getElementById("app-tips-root");
+    if (root) root.innerHTML = (PREP.appTips || []).map(appTipCardHtml).join("");
+  }
+
   function renderPrep() {
     renderChecklist();
     renderEntry(); // v0.11.9
@@ -487,6 +520,7 @@
     renderEmergencyCash();
 
     renderLocalTips(); // v0.11.9 — 주제별 묶음 목록
+    renderAppTips();   // v0.13.1
   }
 
   document.addEventListener("DOMContentLoaded", renderPrep);

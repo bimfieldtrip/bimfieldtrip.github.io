@@ -843,30 +843,13 @@ const SAMPLE_DINNERS = [];
 //   SJTU 방문 삭제, Nona Biosciences 12/28 오후(Harbour BioMed와 한 일정)로 이동,
 //   중국과학원 상하이규산염연구소(12/29 오전) · SS&C Intralinks Greater China Team(12/30 오전) 추가,
 //   12/30 오후 대한민국 임시정부 청사 단체 탐방, 날짜별 석식 프로그램 반영.
-//   단체 석식 식당은 예약이 확인된 곳(12/27 Hakkasan · 12/30 蝶园宴会厅)만 venue로 표시합니다.
+//   v0.13.1 — 단체 석식 식당(이름 · 주소 · 지도)은 공개하지 않고 MY TRIP에서만 안내합니다(venueNote).
 //   예약자 · 인원 · 예약 시각 · 결제 정보는 넣지 않습니다.
 // items[]: { slot, title, type, kind: "visit"|"group"|"free"|null, org_id?, venue? }
 //   kind — 화면 태그: visit = 공식 방문 · group = 단체 프로그램 · free = 조별 · 개별
 //   venue — { name, name_zh, address_zh, address_en, mapKeyword, note, guide? } (공개 영업장 정보만)
 //   venueNote — 장소 미정 단체 일정에 "장소는 추후 안내" 표시
-//   蝶园 주소는 예약 안내 본문 표기 그대로입니다(지도 앱 표기와 층 정보가 달라도 임의로 고치지 않음).
 const VENUES = {
-  hakkasan: {
-    name: "Hakkasan 하카산 (와이탄 18호)",
-    name_zh: "Hakkasan · 外滩18号5楼",
-    note: "모던 광둥요리",
-    address_zh: "上海市黄浦区中山东一路18号外滩18号5楼",
-    address_en: "5F, Bund 18, 18 Zhongshan East 1st Road, Huangpu District, Shanghai",
-    mapKeyword: "Hakkasan 外滩18号",
-  },
-  dieyuan: {
-    name: "蝶园 연회청 · 신천지점 (Dear Yuan)",
-    name_zh: "蝶园宴会厅（上海新天地店）",
-    note: "상하이 본방요리(本帮菜) · 주소는 식당 예약 안내 기준",
-    address_zh: "黄浦区兴业路123弄6-7号新天地时尚1期五楼",
-    address_en: "",
-    mapKeyword: "蝶园宴会厅 新天地店",
-  },
   "korean-provisional-govt": {
     name: "대한민국 임시정부 청사",
     name_zh: "大韩民国临时政府旧址",
@@ -891,7 +874,7 @@ const ITINERARY = [
     items: [
       { slot: null, title: "항공 이동 · 상하이 도착", type: "TRAVEL", kind: null },
       { slot: "오후", title: "호텔 체크인 및 조별 사전활동", type: "HOTEL", kind: "group" },
-      { slot: "저녁", title: "사전보고서 검토 및 방문기관별 탐방 준비회의 (단체 석식)", type: "MEAL", kind: "group", venue: "hakkasan" },
+      { slot: "저녁", title: "사전보고서 검토 및 방문기관별 탐방 준비회의 (단체 석식)", type: "MEAL", kind: "group", venueNote: "장소는 MY TRIP에서 확인" },
     ],
   },
   {
@@ -941,7 +924,7 @@ const ITINERARY = [
       { slot: "오전", title: "SS&C Intralinks Greater China Team 방문", type: "VISIT", kind: "visit", org_id: "ssc-intralinks" },
       { slot: "점심", title: "조별 또는 개별 식사", type: "MEAL", kind: "free" },
       { slot: "오후", title: "대한민국 임시정부 청사 방문 (단체 문화 · 역사 탐방)", type: "ACTIVITY", kind: "group", venue: "korean-provisional-govt" },
-      { slot: "저녁", title: "해외현장학습 성과 공유 및 종합 평가회의 (단체 석식)", type: "MEAL", kind: "group", venue: "dieyuan" },
+      { slot: "저녁", title: "해외현장학습 성과 공유 및 종합 평가회의 (단체 석식)", type: "MEAL", kind: "group", venueNote: "장소는 MY TRIP에서 확인" },
     ],
   },
   {
@@ -1118,12 +1101,30 @@ const PREP = {
     // 확인된 내용만 적었습니다. 모든 매장에서 되는 것이 아니며, 앱 UI·지원 범위는 바뀔 수 있습니다.
     naverPay: {
       title: "네이버페이 QR 결제 (백업)",
+      // v0.13.1 — 결제 방식 2가지(QR 보여주기 · 매장 QR 스캔)로 보강. 근거: 네이버 보도자료(2023-09-07 · 2024-12-24),
+      //   디지털인사이트 기사(2023-09, 유니온페이 '중국 본토' 설정 · CPM/MPM). 할인 · 포인트 행사는 기간이 정해져 있어 넣지 않습니다.
       steps: [
-        "네이버페이 앱 하단 가운데 QR 결제(카메라) 버튼",
-        "매장에 있는 결제 QR 코드 스캔",
-        "금액 입력 후 결제하기",
+        "네이버페이 앱 「QR결제」 화면에서 결제 방식을 해외 · <strong>유니온페이 「중국 본토」</strong>로 바꿉니다.",
+        "직원이 스캔하는 매장: 앱에 뜬 결제 QR을 직원에게 보여줍니다.",
+        "QR이 붙어 있는 매장: 앱의 QR 카메라로 매장 QR(위챗페이 · 유니온페이 · 알리페이플러스)을 스캔하고 금액을 입력해 결제합니다.",
       ],
-      note: "위챗페이 · 유니온페이 · 알리페이플러스 QR을 받는 매장에서 쓸 수 있으며, 모든 매장에서 되는 것은 아닙니다. 네이버페이 머니 · 포인트로 결제되고(별도 환전 없음), 잔액이 부족하면 연결된 충전 계좌에서 1만 원 단위로 자동 충전됩니다. 앱 화면과 지원 범위는 바뀔 수 있으니 출국 전 재확인하세요.",
+      note: "모든 매장에서 되는 것은 아닙니다. 네이버페이 머니 · 포인트로 결제되고(별도 환전 없음), 잔액이 부족하면 연결된 충전 계좌에서 1만 원 단위로 자동 충전됩니다. 앱 화면과 지원 범위는 바뀔 수 있으니 출국 전 재확인하세요.",
+      source: { label: "네이버 보도자료 · 중국 유니온페이 · 위챗페이 QR결제", url: "https://navercorp.com/media/pressReleasesDetail?seq=32207" },
+      checked: "2026-12-19",
+      status: "backup",
+    },
+    // v0.13.1 신규 — 한국 카드사 앱 유니온페이 QR. 근거: 네이버 보도자료(2025-06, BC 페이북 앱 QR결제),
+    //   지디넷코리아(2026-06-18, 국내 10여 개 카드사 앱이 중국 내 유니온페이 QR 결제 지원). 행사 · 할인 가맹점 목록은 넣지 않습니다.
+    cardAppQr: {
+      title: "카드사 앱 유니온페이 QR (백업)",
+      steps: [
+        "한국에서 발급한 <strong>유니온페이 카드</strong>를 해당 카드사 앱(예: BC 페이북)에 등록합니다.",
+        "앱의 해외 QR결제 메뉴에서 지역을 <strong>중국 본토</strong> · 유니온페이로 설정합니다.",
+        "결제 QR을 직원에게 보여주거나 매장 QR을 스캔합니다.",
+      ],
+      note: "유니온페이 브랜드 카드가 있어야 하고, 메뉴 이름 · 지원 범위는 카드사마다 다릅니다. 출국 전 카드사 앱에서 해외 QR결제가 켜져 있는지 확인하세요.",
+      source: { label: "지디넷코리아 · 한국 카드사 앱 중국 유니온페이 QR 결제 (2026.06)", url: "https://zdnet.co.kr/view/?no=20260618101013" },
+      checked: "2026-12-19",
       status: "backup",
     },
   },
@@ -1179,6 +1180,11 @@ const PREP = {
         "배정된 차량 번호(번호판)와 승차 위치를 확인하고 타세요. 요금은 Alipay로 자동 결제됩니다.",
       ],
       caution: "기사가 중국어로 전화 · 메시지를 할 수 있습니다. 앱 메시지의 번역 기능이나 중국어 회화 탭을 활용하세요.",
+      // v0.13.1 — 여행자 후기 기반 팁(등급 · 탑승자 확인). 등급 이름 · 요금은 앱 화면 기준으로 확인합니다.
+      tips: [
+        "<strong>차량 등급</strong>: 가장 저렴한 등급은 빨리 잡히지만 차량 상태가 고르지 않다는 후기가 많습니다. 짐이 많거나 일행이 함께라면 한 단계 위 등급과 예상 요금을 비교해 보세요.",
+        "<strong>탑승자 확인</strong>: 기사가 본인 확인으로 <strong>휴대폰 번호 끝 4자리(尾号)</strong>를 물을 수 있습니다. 중국어 숫자로 말하기 어렵다면 화면에 적어 보여주세요.",
+      ],
     },
     { id: "city-tour-bus", title: "시티투어 버스", note: "관광 목적 이동 시 선택지 중 하나입니다.", status: "travelerTip" },
   ],
@@ -1190,6 +1196,12 @@ const PREP = {
   airport: {
     note: "공식 일정에 단체 이동이 있는지, 집합 시간은 언제인지는 MY TRIP에서 확인하세요. 아래는 공항에서 쓸 수 있는 교통수단의 일반 안내입니다.",
     basis: "요금 · 시간은 2026년 10월 기준 대략적인 값입니다. 목적지까지의 실제 경로 · 소요 · 요금은 출발 전 Amap 경로 검색이나 DiDi 예상 요금으로 확인하세요.",
+    // v0.13.1 — 귀국편 탑승구 안내. 근거: 新民晚报(2019-09-10) · 上海机场集团 안내 인용 보도(钛媒体).
+    departure: {
+      title: "귀국할 때 · 푸둥공항 탑승구 확인",
+      body: "푸둥공항에서 탑승권의 탑승구 번호가 <strong>G 또는 H</strong>로 시작하면, 보안검색 뒤 공항 안 셔틀열차(捷运)를 타고 <strong>위성청사(卫星厅)</strong>로 이동해야 합니다. 탑승구까지 시간이 더 걸리니 여유 있게 들어가세요.",
+      source: { label: "新民晚报 · 浦东机场卫星厅 이용 안내 (2019.09)", url: "https://img1.xinmin.cn/xmwb/2019-09-10/60910.pdf" },
+    },
     ehailing: "DiDi로 불렀다면 공항에서 「网约车 · E-Hailing」 표지판을 따라 지정 승차장으로 가세요. 「出租车 · Taxi」 표지판은 일반 택시 줄입니다.",
     airports: [
       {
@@ -1267,6 +1279,66 @@ const PREP = {
     status: "travelerTip",
   },
 
+  // ---------- v0.13.1 신규: 10 앱 실전 팁 (배달 · 지도 · 예약 · 정산) ----------
+  // 여행자 후기(공개 인스타그램 게시물)에서 반복된 팁 중 기존 03 · 04 · 07과 겹치지 않는 것만 골랐습니다.
+  //   앱 화면 · 메뉴 이름은 버전에 따라 다를 수 있고, 할인 · 프로모션 · 추천 코드는 넣지 않습니다.
+  appTips: [
+    {
+      id: "meituan-delivery", title: "메이투안 배달 · 호텔에서 받기", status: "travelerTip",
+      steps: [
+        "출국 전 메이투안(美团)에 가입합니다. 한국 번호는 +82 뒤에 앞자리 0을 빼고 입력합니다.",
+        "숙소 주소를 배달 주소로 등록합니다. 중국어 입력이 어렵거나 비슷한 이름의 호텔이 많으면 체크인할 때 프런트에 등록을 부탁하세요.",
+        "메뉴 · 수저 여부 · 요청사항을 고르고 Alipay 등으로 결제합니다.",
+        "요청사항에 아래 문구를 붙여 두면 기사 전화를 받지 못해도 지정 장소에 두고 갑니다.",
+      ],
+      phrase: { zh: "我是外国人，不方便接电话，请放在指定位置，谢谢！", ko: "외국인이라 전화 받기가 어렵습니다. 지정된 장소에 놓아 주세요. 감사합니다!" },
+      note: "호텔마다 받는 방법이 다릅니다(배달 로봇 · 1층 보관함 · 프런트 · 문 앞). 배달 로봇 도착 알림이 오면 바로 받으러 가세요. 쇼핑한 기념품을 들고 다니기 힘들 때 美团跑腿(심부름 배송)를 쓰는 방법도 있습니다(GUIDE 기념품 TIP 참고).",
+      sources: [
+        { label: "@chaeng_nya", url: "https://www.instagram.com/p/Dfoo9-oGBV-/" },
+        { label: "@minyol_qp", url: "https://www.instagram.com/reel/DeGC1AAvsAW/" },
+        { label: "@jjeongmang._.2", url: "https://www.instagram.com/reel/DetMyx4IBEL/" },
+      ],
+    },
+    {
+      id: "amap-saving", title: "Amap 검색 · 즐겨찾기로 동선 짜기", status: "travelerTip",
+      steps: [
+        "장소는 <strong>중국어(간체) 이름</strong>으로 검색하면 정확합니다. GUIDE 카드의 NAME 복사 또는 高德地图 버튼을 쓰면 바로 검색됩니다.",
+        "가고 싶은 곳은 장소 화면의 ☆(收藏 · 즐겨찾기)로 저장해 두면 지도에서 한눈에 동선을 볼 수 있습니다.",
+        "저장한 장소를 눌러 「路线(경로)」에서 지하철 · 도보 · 택시 시간을 비교하고, DiDi 목적지에는 같은 중국어 주소를 붙여넣습니다.",
+      ],
+      note: "앱 언어를 바꾸면 일부 기능 · 저장 화면이 다르게 보일 수 있습니다. 길을 잃었을 때는 도보 길찾기 화면의 AR 안내를 쓸 수 있다는 후기도 있습니다.",
+      sources: [
+        { label: "@h.w.g_official", url: "https://www.instagram.com/p/DXWEixUk3KD/" },
+        { label: "@jjeongmang._.2", url: "https://www.instagram.com/reel/DbIMb6VSUzh/" },
+      ],
+    },
+    {
+      id: "dianping-queue", title: "따종디엔핑 · 미니프로그램으로 예약 · 원격 줄서기", status: "travelerTip",
+      steps: [
+        "따종디엔핑(大众点评)에서 식당을 찾고, 화면에 「订座(예약)」나 「排队(줄서기)」가 있으면 앱에서 예약 · 번호표를 받을 수 있습니다.",
+        "인기 체인은 WeChat 미니프로그램에서 식당 이름을 검색해 번호표를 받는 곳이 많습니다(예: 很久以前羊肉串 — 도시 · 지점 · 인원 선택).",
+        "번호 호출이 지나가면 순서가 밀릴 수 있으니 남은 팀 수를 보며 가까이에서 기다리세요.",
+      ],
+      note: "식당마다 예약 · 원격 줄서기를 받지 않거나 현장 등록만 받는 곳이 있습니다(예: GUIDE의 李百蟹는 원격 웨이팅 불가 · 현장 등록). 문자 인증이 필요할 수 있어 출국 전 로그인해 두세요.",
+      sources: [
+        { label: "@newday_saenal", url: "https://www.instagram.com/reel/DaU7qsGhYD0/" },
+        { label: "@moguang__", url: "https://www.instagram.com/p/DaDCOUek_TU/" },
+      ],
+    },
+    {
+      id: "split-bill", title: "동행끼리 경비 나누기 · 트래블월렛 N빵결제", status: "optional",
+      steps: [
+        "트래블월렛 앱의 <strong>N빵결제</strong>는 한 번 결제한 금액을 동행자와 나눠 내는 기능입니다. 앱에서 그룹을 만들고 동행자를 초대합니다.",
+        "나눠 낼 결제를 하기 전에 N빵을 켜고, 개인 결제 때는 끕니다.",
+        "N빵을 쓰지 않았다면 「친구간송금」으로 원화 · 외화를 나눠 보낼 수도 있습니다.",
+      ],
+      note: "트래블월렛 카드로 결제한 건에 적용되는 기능입니다. Alipay 등에 연결해 결제한 건도 나눌 수 있는지는 앱에서 확인하세요. 조별 · 개인 경비 정산은 각자 편한 방법을 쓰면 됩니다.",
+      source: { label: "트래블월렛 앱 소개 (App Store)", url: "https://apps.apple.com/KR/app/id1460769945" },
+      sources: [{ label: "@travel_.jj", url: "https://www.instagram.com/reel/DatqCPchPOu/" }],
+      checked: "2026-12-19",
+    },
+  ],
+
   // v0.11.9 — 09 현지 방문 팁: 카드 높이가 제각각이던 것을 주제별 묶음(목록형)으로 표시합니다. 내용은 그대로입니다.
   localTipGroups: [
     { id: "safety", title: "안전 · 소지품" },
@@ -1282,6 +1354,6 @@ const PREP = {
     // v0.11.9 — OT 자료 6쪽 4~6번
     { id: "scooters", group: "safety", title: "전동 스쿠터 · 오토바이 주의", note: "전동 스쿠터 · 오토바이 · 자전거가 매우 많고 소리 없이 다가옵니다. 보행 중 주변을 살피고, 신호가 초록불이어도 횡단보도에서 회전 차량 · 스쿠터를 확인한 뒤 건너세요.", status: "essential" },
     { id: "valuables", group: "safety", title: "여권 · 휴대폰 관리", note: "여권 · 지갑 · 휴대폰은 잃어버리면 일정 전체에 영향을 줍니다. 결제와 길찾기를 모두 휴대폰으로 하니 특히 휴대폰을 잘 챙기세요.", status: "essential" },
-    { id: "restrooms", group: "culture", title: "화장실", note: "가능하면 관광지 · 백화점 · 쇼핑몰 · 호텔 화장실을 이용하세요. 일부 공중화장실은 쪼그려 앉는 변기(화변기)이거나 휴지가 없을 수 있습니다.", status: "travelerTip" },
+    { id: "restrooms", group: "culture", title: "화장실", note: "가능하면 관광지 · 백화점 · 쇼핑몰 · 호텔 화장실을 이용하세요. 일부 공중화장실은 쪼그려 앉는 변기(화변기)이거나 휴지가 없을 수 있습니다. 휴지 기계에 「扫码取纸」라고 적혀 있으면 QR을 스캔해야 휴지가 나옵니다.", status: "travelerTip" },
   ],
 };
