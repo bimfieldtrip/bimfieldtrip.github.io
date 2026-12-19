@@ -432,6 +432,9 @@ const PLACES = [
 //   intro(개요·설립 배경), sections[{label, items[]}](주요 사업·기술 / 사업모델·시장 / 공개된 협력·성과),
 //   keywords[], notes[](방문 장소 관련 사실만), facility?{title, text}, address, address_zh,
 //   mapKeyword, website, sources[{label, url}] }
+// v0.12.0: 2026-12-19 일정표(1안) 기준 — SJTU 카드 삭제, Nona를 12/28 오후로 이동,
+//   SICCAS(12/29 오전) · SS&C Intralinks(12/30 오전) 카드 추가(공개자료 확인일 2026-12-19).
+//   두 신규 기관은 실제 방문 캠퍼스/사무소가 공개되지 않아 공식 홈페이지 게재 주소와 '확인 필요' 안내를 함께 둡니다.
 // v0.11.7: 참가자 사전 안내용으로 공개자료(공식 홈페이지·공식 발표) 범위에서만 보강했습니다(확인일 2026-10-18).
 //   비공개 공정·설비·고객사·내부 전략에 대한 추정, 현장 관찰 포인트·질문 목록·평가 항목은 넣지 않습니다.
 //   중문 주소는 공식 중문 사이트에서 확인된 곳만 넣었습니다(Med-Fine Capital · Nona Biosciences는 주최측 확인 전 비워 둠).
@@ -516,10 +519,57 @@ const ORGS = [
     ],
   },
   {
+    id: "nona-biosciences",
+    visitDate: "2026-12-28",
+    slot: "오후",
+    status: "confirmed",
+    visitPlace: "tbd",   // v0.12.0 — 실제 방문 장소 미확정: address는 기관 공식 주소(참고용)
+    name_en: "Nona Biosciences",
+    name_zh: "诺纳生物",
+    type: "항체 기반 바이오의약품 발굴·전임상 연구 서비스 기업",
+    intro: "Harbour BioMed가 2022년 11월 출범시킨 100% 자회사입니다. 모회사의 항체 플랫폼을 외부 제약·바이오 기업과 연구기관에 서비스로 제공하기 위해 만들어졌으며, 아이디어 단계부터 IND 신청까지를 잇는 'Idea to IND' 전임상 솔루션을 내세웁니다.",
+    core: [
+      "Harbour BioMed 항체 플랫폼을 외부에 서비스로 제공하는 자회사",
+      "아이디어 단계부터 IND까지 잇는 'Idea to IND' 전임상 솔루션",
+    ],
+    sections: [
+      { label: "주요 서비스 · 기술", items: [
+        "Harbour Mice® 기반 전인간 항체(H2L2·HCAb) 발굴",
+        "항원 준비·동물 면역, Single B Cell 스크리닝, 리드 엔지니어링, 개발 가능성·약리 평가",
+        "이중·다중항체(HBICE®), ADC 등 차세대 모달리티 지원 (공식 홈페이지 서비스 목록)",
+      ] },
+      { label: "사업모델 · 시장", items: [
+        "바이오텍·제약사·학계에 플랫폼 접근과 위탁 연구를 제공하는 서비스·라이선싱 모델입니다(출범 발표).",
+      ] },
+      { label: "공개된 협력", items: [
+        "2022년 11월: Dragonfly Therapeutics에 HCAb 플랫폼 접근 및 항체 생성 제공 협력 발표",
+        "2023년 12월: MSLN 표적 ADC 후보물질 HBM9033의 글로벌 권리를 Pfizer에 이전하는 계약 보도 (선급·단기 마일스톤 5,300만 달러 + 잠재 마일스톤 최대 10억 달러)",
+      ] },
+    ],
+    keywords: ["Idea to IND", "Harbour Mice®", "Antibody Screening", "Antibody Engineering", "Bispecific / Multispecific", "ADC"],
+    notes: [
+      "모회사 Harbour BioMed와 같은 일정(12/28 오후)으로 방문합니다. 공식 일정표 표기는 'Nona Biosciences/Harbour BioMed'이며, 두 회사는 같은 Harbour Mice® 플랫폼을 사용합니다.",
+      "두 회사의 공식 주소가 서로 다릅니다(Nona: 푸둥 차이룬로 · Harbour BioMed: 쉬후이 펑린로). 아래 주소는 참고용이며, 정확한 방문 장소는 추후 안내합니다.",
+      "같은 날 저녁 Nona Biosciences · Harbour BioMed 관계자가 참석 예정인 산학협력 교류 간담회가 있습니다.",
+      "중문 주소는 공식 홈페이지에서 확인되지 않았습니다. 영문 주소는 Harbour BioMed 공식 연락처 페이지와 같습니다.",
+    ],
+    address: "6F, No. 987 Cailun Road, Pilot Free Trade Zone, Shanghai, China",
+    address_zh: "",
+    mapKeyword: "诺纳生物 上海",
+    website: "https://nonabio.com/",
+    sources: [
+      { label: "Nona Biosciences · Our Company", url: "https://nonabio.com/our-company/" },
+      { label: "Harbour BioMed · Nona 출범 발표 (2022.11)", url: "https://www.biospace.com/harbour-biomed-launches-nona-biosciences-ideas-to-ind-preclinical-solutions-business-to-accelerate-global-biotherapeutic-innovation" },
+      { label: "Contract Pharma · Dragonfly 협력 (2022.11)", url: "https://www.contractpharma.com/breaking-news/nona-biosciences-enters-collaboration-agreement-with-dragonfly-therapeutics/" },
+      { label: "China Bio Today · Pfizer 계약 (2023.12)", url: "https://www.chinabiotoday.com/articles/nona-pfizer-1-billion" },
+    ],
+  },
+  {
     id: "harbour-biomed",
     visitDate: "2026-12-28",
     slot: "오후",
     status: "confirmed",
+    visitPlace: "tbd",   // v0.12.0 — 실제 방문 장소 미확정: address는 기관 공식 주소(참고용)
     name_en: "Harbour BioMed",
     name_zh: "和铂医药",
     type: "항체 치료제 개발 바이오제약 기업 (HKEX: 02142)",
@@ -546,7 +596,7 @@ const ORGS = [
     ],
     keywords: ["Harbour Mice®", "HCAb", "HBICE®", "HCAb PLUS™", "Immunology", "Oncology"],
     notes: [
-      "12월 30일 방문하는 Nona Biosciences는 Harbour BioMed의 100% 자회사입니다.",
+      "100% 자회사 Nona Biosciences와 같은 일정(12/28 오후)으로 방문합니다. 아래 주소는 기관 공식 주소(참고용)이며, 정확한 방문 장소는 추후 안내합니다.",
     ],
     address: "6F, Tower B, Fenglin International Phase I, No. 388 Fenglin Road, Xuhui District, Shanghai, China",
     address_zh: "上海市徐汇区枫林路388号枫林国际一期B座6楼",
@@ -559,35 +609,43 @@ const ORGS = [
     ],
   },
   {
-    id: "sjtu-minhang",
+    id: "siccas",
     visitDate: "2026-12-29",
     slot: "오전",
     status: "confirmed",
-    name_en: "Shanghai Jiao Tong University (Minhang Campus)",
-    name_zh: "上海交通大学（闵行校区）",
-    type: "연구중심 종합대학",
-    intro: "1896년 난양공학(南洋公学)으로 출발한 중국의 주요 연구중심 대학입니다. 이번 방문지는 1987년 문을 연 상하이 민항구(闵行区)의 민항 캠퍼스입니다.",
+    // v0.12.0 — 운영진 확인으로 창닝 캠퍼스 방문 확정(자딩 캠퍼스 주소 삭제)
+    name_en: "Shanghai Institute of Ceramics, CAS (SICCAS)",
+    name_zh: "中国科学院上海硅酸盐研究所",
+    type: "중국과학원 산하 무기재료 연구소",
+    intro: "중국과학원(CAS) 산하의 무기 비금속 재료 전문 연구소입니다. 1928년 설립된 국립중앙연구원 공정연구소에서 출발해 1959년 독립 연구소가 되었고, 1984년 지금의 이름으로 바뀌었습니다. '선진 무기재료 과학·공학'을 연구 방향으로 삼아 기초연구 · 응용연구 · 공학화 · 산업화 연구를 함께 수행하는 체계를 갖추고 있다고 소개합니다.",
     core: [
-      "생명과학·의공학·공학 등 이공계 연구 분야를 갖춘 종합대학",
+      "세라믹 등 선진 무기 비금속 재료의 기초 · 응용 · 산업화 연구",
+      "생체재료 · 조직공학 연구센터 운영 (바이오 관련 분야)",
     ],
     sections: [
-      { label: "주요 분야", items: [
-        "생명과학, 의공학(Biomedical Engineering), 공학 등 이공계 연구 분야를 갖춘 종합대학입니다.",
+      { label: "주요 연구 조직", items: [
+        "고성능 세라믹 국가중점실험실 (2023년 1월 '고성능 세라믹·초미세구조 국가중점실험실'에서 개편, 공식 영문 홈페이지)",
+        "생체재료 · 조직공학 연구센터(生物材料与组织工程研究中心): 공개된 연구원 소개 기준으로 의료용 티타늄 합금 · PEEK 표면개질(인공관절 · 치과 임플란트 등 의료기기 적용) 연구를 수행합니다.",
+      ] },
+      { label: "캠퍼스 · 기반", items: [
+        "상하이 창닝(长宁) · 자딩(嘉定), 장쑤성 타이창(太仓)에 캠퍼스를 운영합니다(2026 유학생 모집 안내). 이번 방문지는 창닝 캠퍼스입니다.",
+        "국가급 무기재료 시험센터를 두고, 학술지 《无机材料学报》와 npj Computational Materials를 발행합니다(같은 안내).",
       ] },
     ],
-    keywords: ["Research University", "Life Sciences", "Biomedical Engineering", "Engineering"],
+    keywords: ["Inorganic Materials", "Advanced Ceramics", "Biomaterials", "Tissue Engineering", "Materials Science"],
     notes: [
-      "방문 학과·연구실·프로그램은 미정(TBD)입니다. 확정되면 이 카드에 반영됩니다.",
-      "주소는 SJTU School of Life Sciences and Biotechnology 공식 페이지에 게재된 캠퍼스 주소입니다.",
+      "방문 장소는 상하이 창닝(长宁) 캠퍼스입니다.",
+      "방문 연구실 · 견학 범위는 공개 일정에 나와 있지 않습니다.",
     ],
-    address: "800 Dongchuan Road, Minhang District, Shanghai, China",
-    address_zh: "上海市闵行区东川路800号",
-    mapKeyword: "上海市闵行区东川路800号",
-    website: "https://en.sjtu.edu.cn/",
+    address: "No. 1295 Dingxi Road, Changning District, Shanghai, China",
+    address_zh: "上海市长宁区定西路1295号",
+    mapKeyword: "上海市长宁区定西路1295号",
+    website: "https://english.sic.cas.cn/",
     sources: [
-      { label: "SJTU · 공식 홈페이지", url: "https://en.sjtu.edu.cn/" },
-      { label: "SJTU · 캠퍼스 주소", url: "https://life.sjtu.edu.cn/en/data/list/address" },
-      { label: "Wikipedia · Shanghai Jiao Tong University (연혁)", url: "https://en.wikipedia.org/wiki/Shanghai_Jiao_Tong_University" },
+      { label: "SICCAS · 영문 홈페이지 (캠퍼스 주소)", url: "https://english.sic.cas.cn/rh/" },
+      { label: "SICCAS · 고성능 세라믹 국가중점실험실", url: "https://english.sic.cas.cn/rh/hpc/" },
+      { label: "上海硅酸盐所 · 2026 유학생 모집 안내 (연혁 · 캠퍼스)", url: "https://sic.cas.cn/yjsjy/zs/zsxx/202511/t20251105_8006549.html" },
+      { label: "上海硅酸盐所 · 생체재료·조직공학 연구센터 연구원 소개", url: "https://sic.cas.cn/kybm/skl/ryjg/yjy/lxy/" },
     ],
   },
   {
@@ -615,12 +673,29 @@ const ORGS = [
     ],
     facility: {
       title: "Shanghai Fengxian 시설",
-      text: "Shanghai Fengxian은 공식 홈페이지 사업장 목록에 올라 있는 상하이 거점 중 하나입니다(상하이에는 Waigaoqiao FTZ, Lingang 등 별도 거점도 있음). 2018년 회사 발표에 따르면 펑셴 부지는 바이오의약품 발굴·개발과 임상·상업 생산을 한 곳에 통합하는 혁신 센터로 계획되었습니다. 실제 방문 건물과 견학 범위는 아직 확인되지 않았습니다.",
+      text: "Shanghai Fengxian은 공식 홈페이지 사업장 목록에 올라 있는 상하이 거점 중 하나입니다(상하이에는 Waigaoqiao FTZ, Lingang 등 별도 거점도 있음). 2018년 회사 발표에 따르면 펑셴 부지는 바이오의약품 발굴·개발과 임상·상업 생산을 한 곳에 통합하는 혁신 센터로 계획되었습니다. 견학 구성은 위 '방문 프로그램'을 참고하세요.",
+    },
+    // v0.12.0 — 기업 측 제공 방문 프로그램(세부 시각 · 발표자 이름은 공개하지 않음)
+    program: {
+      title: "방문 프로그램 (기업 측 제공)",
+      note: "기업 측이 제공한 순서입니다. 세부 프로그램은 현장 사정에 따라 변경될 수 있습니다.",
+      items: [
+        { text: "Welcome & Introduction" },
+        { text: "WuXi Biologics Introduction" },
+        { text: "Shanghai Fengxian Site Tour", sub: [
+          "Exhibition Hall and Remote Smart Lab",
+          "Cell Culture Process Development (CCPD)",
+          "Downstream Process Development (DSPD)",
+          "Non-GMP Pilot Plant (NPP)",
+        ] },
+        { text: "XDC Capability Overview" },
+        { text: "교류 간담회" },
+      ],
     },
     keywords: ["CRDMO", "Biologics", "Process Development", "cGMP Manufacturing", "Quality"],
     notes: [
       "방문지는 장쑤성 우시(无锡)시가 아니라 상하이 펑셴구(奉贤区)입니다.",
-      "같은 날 저녁 WuXi Biologics와 저녁 식사가 예정되어 있습니다.",
+      "같은 날 저녁 WuXi Biologics 관계자와의 산업협력 교류 간담회가 예정되어 있습니다.",
     ],
     address: "1951 Huifeng West Road, Fengxian District, Shanghai, China",
     address_zh: "上海市奉贤区汇丰西路1951号",
@@ -634,46 +709,43 @@ const ORGS = [
     ],
   },
   {
-    id: "nona-biosciences",
+    id: "ssc-intralinks",
     visitDate: "2026-12-30",
     slot: "오전",
     status: "confirmed",
-    name_en: "Nona Biosciences",
-    name_zh: "诺纳生物",
-    type: "항체 기반 바이오의약품 발굴·전임상 연구 서비스 기업",
-    intro: "Harbour BioMed가 2022년 11월 출범시킨 100% 자회사입니다. 모회사의 항체 플랫폼을 외부 제약·바이오 기업과 연구기관에 서비스로 제공하기 위해 만들어졌으며, 아이디어 단계부터 IND 신청까지를 잇는 'Idea to IND' 전임상 솔루션을 내세웁니다.",
+    visitPlace: "tbd",   // v0.12.0 — 실제 방문 장소 미확정: address는 기관 공식 주소(참고용)
+    name_en: "SS&C Intralinks (Greater China Team)",
+    name_zh: "SS&C Intralinks",
+    type: "금융 거래용 보안 데이터 공유(가상 데이터룸) 핀테크 기업",
+    intro: "Intralinks는 M&A · 자금 조달 · 투자자 보고 같은 금융 거래에서 민감한 문서를 안전하게 주고받는 가상 데이터룸(Virtual Data Room)을 일찍부터 제공해 온 금융 기술 기업입니다. 2018년 11월 SS&C Technologies(나스닥: SSNC)가 인수해 현재 SS&C의 사업 부문으로 운영됩니다. 이번 방문 대상은 중화권(Greater China) 담당 팀입니다.",
     core: [
-      "Harbour BioMed 항체 플랫폼을 외부에 서비스로 제공하는 자회사",
-      "아이디어 단계부터 IND까지 잇는 'Idea to IND' 전임상 솔루션",
+      "M&A · 자본시장 · 대체투자 거래용 가상 데이터룸(VDR)과 보안 문서 공유",
+      "금융 · 헬스케어 소프트웨어 기업 SS&C Technologies 계열",
     ],
     sections: [
-      { label: "주요 서비스 · 기술", items: [
-        "Harbour Mice® 기반 전인간 항체(H2L2·HCAb) 발굴",
-        "항원 준비·동물 면역, Single B Cell 스크리닝, 리드 엔지니어링, 개발 가능성·약리 평가",
-        "이중·다중항체(HBICE®), ADC 등 차세대 모달리티 지원 (공식 홈페이지 서비스 목록)",
+      { label: "사업모델 · 고객", items: [
+        "은행 · 거래 자문사 · 사모펀드 등 대체투자 운용사 · 기업 고객이 실사(Due Diligence) · 자금 조달 · 투자자 보고에 쓰는 플랫폼을 제공합니다(SS&C 인수 발표).",
+        "공식 홈페이지 인물 소개 기준, 중국 지역에 생명과학 · TMT 등 산업별 시장 담당 인력을 두고 있습니다.",
       ] },
-      { label: "사업모델 · 시장", items: [
-        "바이오텍·제약사·학계에 플랫폼 접근과 위탁 연구를 제공하는 서비스·라이선싱 모델입니다(출범 발표).",
-      ] },
-      { label: "공개된 협력", items: [
-        "2022년 11월: Dragonfly Therapeutics에 HCAb 플랫폼 접근 및 항체 생성 제공 협력 발표",
-        "2023년 12월: MSLN 표적 ADC 후보물질 HBM9033의 글로벌 권리를 Pfizer에 이전하는 계약 보도 (선급·단기 마일스톤 5,300만 달러 + 잠재 마일스톤 최대 10억 달러)",
+      { label: "중화권 거점", items: [
+        "SS&C Intralinks는 2006년부터 홍콩을 거점으로 중화권 사업을 해 왔다고 소개합니다(InvestHK 사례 소개).",
+        "SS&C Technologies 공식 홈페이지에는 상하이 · 베이징 · 홍콩 사무소가 게재되어 있습니다.",
       ] },
     ],
-    keywords: ["Idea to IND", "Harbour Mice®", "Antibody Screening", "Antibody Engineering", "Bispecific / Multispecific", "ADC"],
+    keywords: ["Virtual Data Room", "M&A Due Diligence", "Capital Markets", "Alternative Investments", "FinTech"],
     notes: [
-      "28일 방문하는 Harbour BioMed의 100% 자회사로, 같은 Harbour Mice® 플랫폼을 사용합니다.",
-      "중문 주소는 공식 홈페이지에서 확인되지 않아 주최측 안내로 확인할 예정입니다. 영문 주소는 Harbour BioMed 공식 연락처 페이지와 같습니다.",
+      "공식 일정표의 방문 대상 표기는 'SS&C Intralinks Greater China Team'입니다.",
+      "아래 주소는 SS&C 상하이 사무소(항셍은행타워 15층) 주소(참고용)입니다. 정확한 방문 장소는 추후 안내합니다.",
     ],
-    address: "6F, No. 987 Cailun Road, Pilot Free Trade Zone, Shanghai, China",
+    address: "15F, Hang Seng Bank Tower, No. 1000 Lujiazui Ring Road, Shanghai",
     address_zh: "",
-    mapKeyword: "诺纳生物 上海",
-    website: "https://nonabio.com/",
+    mapKeyword: "上海 陆家嘴环路1000号 恒生银行大厦",
+    website: "https://www.intralinks.com/",
     sources: [
-      { label: "Nona Biosciences · Our Company", url: "https://nonabio.com/our-company/" },
-      { label: "Harbour BioMed · Nona 출범 발표 (2022.11)", url: "https://www.biospace.com/harbour-biomed-launches-nona-biosciences-ideas-to-ind-preclinical-solutions-business-to-accelerate-global-biotherapeutic-innovation" },
-      { label: "Contract Pharma · Dragonfly 협력 (2022.11)", url: "https://www.contractpharma.com/breaking-news/nona-biosciences-enters-collaboration-agreement-with-dragonfly-therapeutics/" },
-      { label: "China Bio Today · Pfizer 계약 (2023.12)", url: "https://www.chinabiotoday.com/articles/nona-pfizer-1-billion" },
+      { label: "Intralinks · Company", url: "https://www.intralinks.com/company" },
+      { label: "SS&C · Intralinks 인수 완료 발표 (2018.11, SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/0001402436/000156459018029767/ssnc-ex991_38.htm" },
+      { label: "SS&C Technologies · Offices (상하이 사무소)", url: "https://ssctech.com/about/offices" },
+      { label: "InvestHK · SS&C Intralinks 사례", url: "https://www.investhk.gov.hk/en/our-clients/ensuring-business-success-in-hong-kong-s-thriving-business-ecosystem/" },
     ],
   },
 ];
@@ -764,11 +836,48 @@ const SAMPLE_DINNERS = [];
 // ===== Itinerary: 2026-12-27 ~ 2026-12-31 · 공식 일정 (공개용) =====
 // v0.9 — 학교 공식 일정표 기준. 공개 페이지이므로 다음 원칙을 지킵니다.
 //   - 구체적인 시각(방문·항공·집합·체크인·버스·식사·이동 소요시간)은 넣지 않습니다.
-//     slot에는 "오전" / "오후" / "저녁" 같은 대략적인 시간대만 씁니다.
+//     slot에는 "오전" / "점심" / "오후" / "저녁" 같은 대략적인 시간대만 씁니다.
 //   - ITINERARY에는 호텔명·주소·체크인 시간을 넣지 않습니다(숙소 정보 · 체크인 · 방 배정은 Private Portal).
-//   - 미확정 액티비티(단체석식, 선택/단체 Activity 등)는 넣지 않습니다.
 //   - 같은 시간대의 방문처는 공식 일정표 순서대로 나열합니다.
-// items[]: { slot: "오전"|"오후"|"저녁"|null, title, type, org_id? }
+// v0.12.0 — 2026-12-19 받은 'KAIST BIM 겨울 중국(상하이) 해외현장학습 프로그램 2026년 12월 일정표 - 1안' 기준으로 갱신.
+//   SJTU 방문 삭제, Nona Biosciences 12/28 오후(Harbour BioMed와 한 일정)로 이동,
+//   중국과학원 상하이규산염연구소(12/29 오전) · SS&C Intralinks Greater China Team(12/30 오전) 추가,
+//   12/30 오후 대한민국 임시정부 청사 단체 탐방, 날짜별 석식 프로그램 반영.
+//   단체 석식 식당은 예약이 확인된 곳(12/27 Hakkasan · 12/30 蝶园宴会厅)만 venue로 표시합니다.
+//   예약자 · 인원 · 예약 시각 · 결제 정보는 넣지 않습니다.
+// items[]: { slot, title, type, kind: "visit"|"group"|"free"|null, org_id?, venue? }
+//   kind — 화면 태그: visit = 공식 방문 · group = 단체 프로그램 · free = 조별 · 개별
+//   venue — { name, name_zh, address_zh, address_en, mapKeyword, note, guide? } (공개 영업장 정보만)
+//   venueNote — 장소 미정 단체 일정에 "장소는 추후 안내" 표시
+//   蝶园 주소는 예약 안내 본문 표기 그대로입니다(지도 앱 표기와 층 정보가 달라도 임의로 고치지 않음).
+const VENUES = {
+  hakkasan: {
+    name: "Hakkasan 하카산 (와이탄 18호)",
+    name_zh: "Hakkasan · 外滩18号5楼",
+    note: "모던 광둥요리",
+    address_zh: "上海市黄浦区中山东一路18号外滩18号5楼",
+    address_en: "5F, Bund 18, 18 Zhongshan East 1st Road, Huangpu District, Shanghai",
+    mapKeyword: "Hakkasan 外滩18号",
+  },
+  dieyuan: {
+    name: "蝶园 연회청 · 신천지점 (Dear Yuan)",
+    name_zh: "蝶园宴会厅（上海新天地店）",
+    note: "상하이 본방요리(本帮菜) · 주소는 식당 예약 안내 기준",
+    address_zh: "黄浦区兴业路123弄6-7号新天地时尚1期五楼",
+    address_en: "",
+    mapKeyword: "蝶园宴会厅 新天地店",
+  },
+  "korean-provisional-govt": {
+    name: "대한민국 임시정부 청사",
+    name_zh: "大韩民国临时政府旧址",
+    note: "신천지 인근 · Shanghai Guide 카드에 관람 시간 안내",
+    address_zh: "上海市黄浦区马当路306弄4号",
+    address_en: "",
+    mapKeyword: "大韩民国临时政府旧址",
+    guide: "guide.html#spot=gs-existing-korean-provisional-govt",
+  },
+};
+
 const ITINERARY = [
   {
     day: 1,
@@ -776,12 +885,13 @@ const ITINERARY = [
     weekday: "일",
     label: "Day 1",
     status: "confirmed",
-    title: "상하이 도착",
-    summary: "항공 이동 · 상하이 도착 및 체크인 → 단체 저녁식사",
-    officialSchedule: { status: "confirmed", note: "항공 이동 → 상하이 도착 및 체크인" },
+    title: "상하이 도착 · 탐방 준비",
+    summary: "항공 이동 · 호텔 체크인 및 조별 사전활동 → 탐방 준비회의 (단체 석식)",
+    officialSchedule: { status: "confirmed", note: "항공 → 호텔 체크인 및 조별 사전활동 → 사전보고서 검토 및 방문기관별 탐방 준비회의" },
     items: [
-      { slot: null, title: "항공 이동", type: "TRAVEL" },
-      { slot: null, title: "상하이 도착 및 체크인", type: "HOTEL" },
+      { slot: null, title: "항공 이동 · 상하이 도착", type: "TRAVEL", kind: null },
+      { slot: "오후", title: "호텔 체크인 및 조별 사전활동", type: "HOTEL", kind: "group" },
+      { slot: "저녁", title: "사전보고서 검토 및 방문기관별 탐방 준비회의 (단체 석식)", type: "MEAL", kind: "group", venue: "hakkasan" },
     ],
   },
   {
@@ -790,13 +900,16 @@ const ITINERARY = [
     weekday: "월",
     label: "Day 2",
     status: "confirmed",
-    title: "기업 방문 3곳",
-    summary: "Biointron → Med-Fine Capital → Harbour BioMed → 선택 액티비티",
-    officialSchedule: { status: "confirmed", note: "Biointron → Med-Fine Capital → Harbour BioMed" },
+    title: "기업 방문 · 산학협력 교류 간담회",
+    summary: "Biointron → Med-Fine Capital → Nona Biosciences · Harbour BioMed → 산학협력 교류 간담회",
+    officialSchedule: { status: "confirmed", note: "Biointron → Med-Fine Capital → Nona Biosciences/Harbour BioMed → 현지 바이오기업 관계자와의 산학협력 교류 간담회" },
     items: [
-      { slot: "오전", title: "Biointron 방문", type: "VISIT", org_id: "biointron" },
-      { slot: "오후", title: "Med-Fine Capital 방문", type: "VISIT", org_id: "med-fine-capital" },
-      { slot: "오후", title: "Harbour BioMed 방문", type: "VISIT", org_id: "harbour-biomed" },
+      { slot: "오전", title: "Biointron 방문", type: "VISIT", kind: "visit", org_id: "biointron" },
+      { slot: "점심", title: "조별 또는 개별 식사", type: "MEAL", kind: "free" },
+      { slot: "오후", title: "Med-Fine Capital 방문", type: "VISIT", kind: "visit", org_id: "med-fine-capital" },
+      { slot: "오후", title: "Nona Biosciences 방문", type: "VISIT", kind: "visit", org_id: "nona-biosciences" },
+      { slot: "오후", title: "Harbour BioMed 방문", type: "VISIT", kind: "visit", org_id: "harbour-biomed" },
+      { slot: "저녁", title: "현지 바이오기업 관계자와의 산학협력 교류 간담회 (Nona Biosciences · Harbour BioMed 관계자 참석 예정)", type: "MEAL", kind: "group", venueNote: "장소는 추후 안내" },
     ],
   },
   {
@@ -805,13 +918,14 @@ const ITINERARY = [
     weekday: "화",
     label: "Day 3",
     status: "confirmed",
-    title: "SJTU · WuXi Biologics Shanghai",
-    summary: "Shanghai Jiao Tong University → WuXi Biologics Shanghai (펑셴) · 저녁 식사",
-    officialSchedule: { status: "confirmed", note: "Shanghai Jiao Tong University (Minhang Campus) → WuXi Biologics Shanghai (펑셴구) → WuXi Biologics 저녁 식사" },
+    title: "상하이규산염연구소 · WuXi Biologics",
+    summary: "중국과학원 상하이규산염연구소 → WuXi Biologics Shanghai → 산업협력 교류 간담회",
+    officialSchedule: { status: "confirmed", note: "중국과학원 상하이규산염연구소 → WuXi Biologics Shanghai → WuXi Biologics 관계자와의 산업협력 교류 간담회" },
     items: [
-      { slot: "오전", title: "Shanghai Jiao Tong University (Minhang Campus) 방문", type: "VISIT", org_id: "sjtu-minhang" },
-      { slot: "오후", title: "WuXi Biologics Shanghai 방문", type: "VISIT", org_id: "wuxi-biologics-shanghai" },
-      { slot: "저녁", title: "WuXi Biologics 저녁 식사", type: "MEAL" },
+      { slot: "오전", title: "중국과학원 상하이규산염연구소 방문", type: "VISIT", kind: "visit", org_id: "siccas" },
+      { slot: "점심", title: "조별 또는 개별 식사", type: "MEAL", kind: "free" },
+      { slot: "오후", title: "WuXi Biologics Shanghai 방문", type: "VISIT", kind: "visit", org_id: "wuxi-biologics-shanghai" },
+      { slot: "저녁", title: "WuXi Biologics 관계자와의 산업협력 교류 간담회", type: "MEAL", kind: "group", venueNote: "장소는 추후 안내" },
     ],
   },
   {
@@ -820,11 +934,14 @@ const ITINERARY = [
     weekday: "수",
     label: "Day 4",
     status: "confirmed",
-    title: "Nona Biosciences",
-    summary: "Nona Biosciences → 단체 액티비티 및 저녁식사",
-    officialSchedule: { status: "confirmed", note: "Nona Biosciences" },
+    title: "SS&C Intralinks · 임시정부 청사",
+    summary: "SS&C Intralinks → 대한민국 임시정부 청사 (단체 탐방) → 성과 공유 및 종합 평가회의 (단체 석식)",
+    officialSchedule: { status: "confirmed", note: "SS&C Intralinks Greater China Team → 대한민국 임시정부 청사 방문(단체 문화·역사 탐방) → 해외현장학습 성과 공유 및 종합 평가회의" },
     items: [
-      { slot: "오전", title: "Nona Biosciences 방문", type: "VISIT", org_id: "nona-biosciences" },
+      { slot: "오전", title: "SS&C Intralinks Greater China Team 방문", type: "VISIT", kind: "visit", org_id: "ssc-intralinks" },
+      { slot: "점심", title: "조별 또는 개별 식사", type: "MEAL", kind: "free" },
+      { slot: "오후", title: "대한민국 임시정부 청사 방문 (단체 문화 · 역사 탐방)", type: "ACTIVITY", kind: "group", venue: "korean-provisional-govt" },
+      { slot: "저녁", title: "해외현장학습 성과 공유 및 종합 평가회의 (단체 석식)", type: "MEAL", kind: "group", venue: "dieyuan" },
     ],
   },
   {
@@ -835,9 +952,9 @@ const ITINERARY = [
     status: "confirmed",
     title: "귀국",
     summary: "귀국",
-    officialSchedule: { status: "confirmed", note: "귀국" },
+    officialSchedule: { status: "confirmed", note: "항공 · 귀국" },
     items: [
-      { slot: null, title: "귀국", type: "TRAVEL" },
+      { slot: null, title: "항공 이동 · 귀국", type: "TRAVEL", kind: null },
     ],
   },
 ];
@@ -890,14 +1007,15 @@ const PREP = {
       title: "무비자 입국 (한국 일반여권)",
       status: "checkBeforeDeparture",
       points: [
-        "중국의 일방적 무비자 정책은 <strong>2026년 12월 31일 24시까지</strong> 연장되어 있습니다(2025년 11월 발표).",
+        "중국 외교부 영사국은 2026년 12월 1일 한국 등 49개국에 대한 일방적 무비자 정책을 <strong>2028년 12월 31일 24시까지</strong> 연장한다고 공지했습니다.",
         "한국 <strong>일반여권</strong> 소지자는 비즈니스 · 관광 · 친지 방문 · 교류 · 경유 목적으로 <strong>최대 30일</strong>까지 비자 없이 체류할 수 있습니다.",
-        "이번 일정(12.27~12.31)은 현재 발표된 적용 기간 안에 있습니다. 2027년 이후 연장 여부는 아직 발표되지 않았으니, 일정이 바뀌면 다시 확인하세요.",
+        "이번 일정(12.27~12.31)은 무비자 적용 기간 안에 있습니다. 세부 조건은 중국 외교부 영사국 · 주한 중국대사관 공지를 기준으로 하세요.",
         "관용·외교 여권 등 다른 여권이거나 조건에 맞지 않으면 사전에 비자가 필요합니다.",
       ],
-      // 출처: 중국비자신청서비스센터 공지(외교부 발표 전문) · 2026-10-29 확인
-      source: { label: "중국비자신청서비스센터 공지", url: "https://bio.visaforchina.cn/BRN4_ZH/tongzhigonggao/552376593302032425.html" },
-      checked: "2026-10-29",
+      // v0.12.0 — 중국 외교부 영사국 「关于延长单方面免签政策的通知」(2026-12-01) 원문 · 2026-12-19 확인.
+      //   이전 출처(2026.12.31까지 연장 공지): https://bio.visaforchina.cn/BRN4_ZH/tongzhigonggao/552376593302032425.html
+      source: { label: "중국 외교부 영사국 · 关于延长单方面免签政策的通知 (2026.12.01)", url: "https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html" },
+      checked: "2026-12-19",
     },
     arrivalCard: {
       title: "입국신고서 온라인 작성",

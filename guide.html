@@ -43,7 +43,7 @@
     <div class="manifest-title"><span class="manifest-title__num">SEARCH</span><span id="search-result-count"></span><span class="manifest-title__line"></span></div>
     <div class="guide-grid" id="search-root"></div>
     <div id="search-extra-wrap" hidden>
-      <div class="manifest-title"><span class="manifest-title__num">EAT</span>추가 맛집<span class="manifest-title__line"></span></div>
+      <div class="manifest-title"><span class="manifest-title__num">EAT</span>맛집 더 보기<span class="manifest-title__line"></span></div>
       <div class="xe-list" id="search-extra-root"></div>
     </div>
     <div id="search-souvenir-wrap" hidden>
@@ -55,9 +55,13 @@
   <!-- 01 · 전체 지도 → 지역 선택 -->
   <section id="guide-overview" class="guide-overview">
     <div class="manifest-title" style="margin-top:6px;"><span class="manifest-title__num">01</span>지역 선택 · CHOOSE AN AREA<span class="manifest-title__line"></span></div>
-    <p class="guide-map__note">상하이는 이동 시간이 길어서, "지금 있는 지역"부터 고르는 편이 편합니다. 지도나 아래 카드에서 지역을 누르면 그 지역의 지도와 관광 · 음식 · 카페 · 쇼핑 스팟이 열립니다. (스케매틱 지도 — 실제 축척 아님)</p>
+    <p class="guide-map__note">상하이는 이동 시간이 길어서, "지금 있는 지역"부터 고르는 편이 편합니다. 지도나 아래 카드에서 지역을 누르면 그 지역의 지도와 관광 · 음식 · 카페 · 쇼핑 스팟이 열립니다.</p>
     <div class="guide-overview__layout">
-      <div class="guide-map-wrap guide-map-wrap--overview"><svg id="guide-map-svg" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="상하이 지역 스케매틱 지도"></svg></div>
+      <div class="guide-map-wrap guide-map-wrap--overview">
+        <div class="ovi" id="guide-map-illust" role="group" aria-label="상하이 지역 선택 지도" hidden></div>
+        <svg id="guide-map-svg" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="상하이 지역 스케매틱 지도"></svg>
+        <p class="ovi-note" id="guide-map-illust-note" hidden>AI로 만든 일러스트 지도입니다. 실제 축척 · 위치와 다르니 길찾기는 각 장소의 高德地图 버튼을 이용하세요.</p>
+      </div>
       <div class="region-grid" id="region-grid"></div>
     </div>
   </section>
@@ -88,13 +92,13 @@
   <!-- 03 · 기념품 (기존 SOUVENIRS 탭 내용 그대로) -->
   <section id="guide-souvenirs" class="guide-souvenirs">
     <details class="guide-fold" id="souvenir-fold">
-      <summary class="manifest-title"><span class="manifest-title__num">03</span><span>기념품 체크리스트<span class="souv-title-en"> · SOUVENIRS</span></span> <span class="guide-fold__count" id="souvenir-count"></span><span class="manifest-title__line"></span></summary>
+      <summary class="manifest-title"><span class="manifest-title__num">03</span><span>기념품 체크리스트<span class="souv-title-en"> · SOUVENIRS</span></span><span class="guide-fold__count" id="souvenir-count" hidden></span><span class="manifest-title__line"></span></summary>
       <div class="souv" id="souvenir-root"></div>
     </details>
   </section>
 </main>
 
-<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.11.7 · SHANGHAI GUIDE · REGION-FIRST</footer>
+<footer class="site-footer">SHANGHAI FIELD TRIP HUB · v0.13.0 · SHANGHAI GUIDE</footer>
 <nav class="bottom-nav" data-bottom-nav aria-label="주요 메뉴 (모바일)"></nav>
 
 <script src="js/config.js"></script>
@@ -579,8 +583,67 @@
   }
 
   // ---------- 01 · 전체 스케매틱 지도 ----------
+  // v0.13.0 — 전체 지도: 일러스트 이미지 + HTML 지역 표시(장소 개수 · 캡슐 · 그림자 없음).
+  //   이미지를 불러오지 못하면 기존 SVG 스케매틱 지도로 자동 전환합니다.
+  let ovIllustFailed = false;
+  function renderOverviewIllust() {
+    const cfg = typeof GUIDE_OVERVIEW_ILLUST !== "undefined" ? GUIDE_OVERVIEW_ILLUST : null;
+    const box = document.getElementById("guide-map-illust");
+    if (!cfg || ovIllustFailed) return false;
+    const srcset = cfg.srcset.map(([u, w]) => `${u} ${w}w`).join(", ");
+    const regionBtn = (r) => {
+      const p = cfg.regions[r.key];
+      if (!p) return "";
+      return `<button type="button" class="ovi-region ovi-region--${p[2]} ${activeRegionKey === r.key ? "is-active" : ""}" style="left:${p[0]}%;top:${p[1]}%" data-region="${r.key}" aria-label="${escapeAttr(r.name_ko)} 지역 열기">
+        <span class="ovi-region__dot" aria-hidden="true"></span><span class="ovi-region__name">${r.short}</span></button>`;
+    };
+    const out = GUIDE_REGIONS.find((r) => r.key === "outskirts");
+    box.style.aspectRatio = cfg.ratio;
+    box.innerHTML = `
+      <img class="ovi__img" src="${cfg.srcset[cfg.srcset.length - 1][0]}" srcset="${srcset}" sizes="(min-width: 1020px) 560px, 100vw" alt="${escapeAttr(cfg.alt)}" decoding="async" />
+      ${GUIDE_REGIONS.map(regionBtn).join("")}
+      <button type="button" class="ovi-out ${activeRegionKey === "outskirts" ? "is-active" : ""}" data-region="outskirts" aria-label="${escapeAttr(out.name_ko)} 지역 열기">← ${out.short}<span class="ovi-out__long"> · 수향마을</span></button>`;
+    box.querySelector(".ovi__img").addEventListener("error", () => { ovIllustFailed = true; renderOverviewMap(); }, { once: true });
+    box.hidden = false;
+    document.getElementById("guide-map-illust-note").hidden = false;
+    document.getElementById("guide-map-svg").style.display = "none";
+    box.querySelectorAll("[data-region]").forEach((b) => b.addEventListener("click", () => selectRegion(b.getAttribute("data-region"), { scroll: true })));
+    requestAnimationFrame(() => fixOverviewLabels(box, cfg));
+    return true;
+  }
+  // 아주 좁은 화면에서 지역명이 서로 겹치거나 지도 밖으로 나가면 다른 방향으로 옮깁니다(점 위치는 그대로).
+  function fixOverviewLabels(box, cfg) {
+    const st = box.getBoundingClientRect();
+    if (!st.width) return;
+    const R = (e) => { const b = e.getBoundingClientRect(); return { x: b.left - st.left, y: b.top - st.top, w: b.width, h: b.height }; };
+    const hit = (a, b) => !(a.x + a.w + 2 <= b.x || b.x + b.w + 2 <= a.x || a.y + a.h + 2 <= b.y || b.y + b.h + 2 <= a.y);
+    const SIDES = ["left", "right", "top", "bottom"];
+    const taken = [R(box.querySelector(".ovi-out"))];
+    box.querySelectorAll(".ovi-region").forEach((b) => taken.push(R(b.querySelector(".ovi-region__dot"))));
+    box.querySelectorAll(".ovi-region").forEach((btn) => {
+      const pref = cfg.regions[btn.getAttribute("data-region")][2];
+      let best = null;
+      for (const side of [pref].concat(SIDES.filter((x) => x !== pref))) {
+        SIDES.forEach((x) => btn.classList.remove("ovi-region--" + x));
+        btn.classList.add("ovi-region--" + side);
+        const t = R(btn.querySelector(".ovi-region__name"));
+        const out = (t.x < 2 || t.y < 2 || t.x + t.w > st.width - 2 || t.y + t.h > st.height - 2) ? 1 : 0;
+        const score = out * 100 + taken.filter((o) => hit(t, o)).length;
+        if (!best || score < best.score) best = { side, score, t };
+        if (score === 0) break;
+      }
+      SIDES.forEach((x) => btn.classList.remove("ovi-region--" + x));
+      btn.classList.add("ovi-region--" + best.side);
+      taken.push(best.t);
+    });
+  }
+
   function renderOverviewMap() {
+    if (renderOverviewIllust()) return;
+    document.getElementById("guide-map-illust").hidden = true;
+    document.getElementById("guide-map-illust-note").hidden = true;
     const svg = document.getElementById("guide-map-svg");
+    svg.style.display = "";
     const regions = GUIDE_REGIONS.filter((r) => r.key !== "outskirts");
     const out = GUIDE_REGIONS.find((r) => r.key === "outskirts");
     const k = svgScale(svg);
@@ -745,8 +808,8 @@
     const list = region ? extraEatsIn(region) : [];
     const show = list.length && (activeCat === "all" || activeCat === "eat");
     root.innerHTML = show ? `
-      <section class="xe" aria-label="추가 맛집">
-        <div class="xe__head"><h3 class="xe__title">추가 맛집</h3><span class="xe__count">${list.length}곳</span></div>
+      <section class="xe" aria-label="맛집 더 보기">
+        <div class="xe__head"><h3 class="xe__title">맛집 더 보기</h3><span class="xe__count">${list.length}곳</span></div>
         <p class="xe__note">위치는 각 항목의 高德地图 버튼으로 확인하세요. 지역 지도 핀에는 표시하지 않았습니다.</p>
         <div class="xe-list">${list.map((d) => extraEatHtml(d)).join("")}</div>
       </section>` : "";
@@ -846,7 +909,7 @@
       <article class="sv-card${c.isNew ? " sv-card--new" : ""}"${inSearch ? "" : ` id="souv-${escapeAttr(c.id)}"`}>
         <div class="sv-card__photo${photos.length > 1 ? " sv-card__photo--duo" : ""}">
           ${photos.map((f, i) => `<img src="${escapeAttr(f)}" alt="${escapeAttr(alt(i))}" loading="lazy" decoding="async">`).join("")}
-          ${c.tag ? `<span class="sv-card__tag${c.isNew ? " sv-card__tag--new" : ""}">${escapeAttr(c.tag)}</span>` : ""}
+          ${c.tag && c.tag !== "추가 후보" ? `<span class="sv-card__tag${c.isNew ? " sv-card__tag--new" : ""}">${escapeAttr(c.tag)}</span>` : ""}
         </div>
         <div class="sv-card__body">
           <h4 class="sv-card__title">${escapeAttr(c.title)}</h4>
@@ -866,14 +929,8 @@
       </div>` : "";
   }
   function renderSouvenirs() {
-    document.getElementById("souvenir-count").textContent = "(" + GUIDE_SOUVENIRS.length + ")";
+    // v0.13.0 — 제목은 "기념품 체크리스트 · SOUVENIRS"만 표시합니다(개수 · 추가 내역 문구 삭제).
     const root = document.getElementById("souvenir-root");
-    // v0.11.6: 표시 항목 수 = 기존 GUIDE_SOUVENIRS + 추가 후보 (사진 카드 + 하단 메모 합계와 같음)
-    const nAdded = SOUV_CARDS.filter((c) => c.isNew).length;
-    if (SOUV_CARDS.length && SOUV_GROUPS.length) {
-      // PC: "38개 (기존 33 + 추가 5)" · 모바일: "38개" (CSS로 전환)
-      document.getElementById("souvenir-count").innerHTML = `${GUIDE_SOUVENIRS.length + nAdded}개<span class="souv-count-detail"> (기존 ${GUIDE_SOUVENIRS.length} + 추가 ${nAdded})</span>`;
-    }
     if (!SOUV_CARDS.length || !SOUV_GROUPS.length) { // 안전장치: 카드 데이터가 없으면 기존 목록 그대로
       root.innerHTML = `<div class="guide-grid guide-grid--compact">${GUIDE_SOUVENIRS.map(souvenirCardHtml).join("")}</div>`;
       return;
@@ -929,7 +986,7 @@
     const extras = EXTRA_EATS.filter(matchesSearch);
     const souv = GUIDE_SOUVENIRS.filter(souvenirMatches);
     const souvNew = SOUV_CARDS.filter((c) => c.isNew && [c.title, c.orig].join(" ").toLowerCase().includes(searchQuery));
-    document.getElementById("search-result-count").textContent = "검색 결과 " + spots.length + "곳" + (extras.length ? " · 추가 맛집 " + extras.length : "") + (souv.length + souvNew.length ? " · 기념품 " + (souv.length + souvNew.length) : "");
+    document.getElementById("search-result-count").textContent = "검색 결과 " + spots.length + "곳" + (extras.length ? " · 맛집 더 보기 " + extras.length : "") + (souv.length + souvNew.length ? " · 기념품 " + (souv.length + souvNew.length) : "");
     document.getElementById("search-root").innerHTML = spots.length ? spots.map((s) => guideCardHtml(s)).join("") : (extras.length ? "" : emptyBoxHtml("조건에 맞는 장소가 없습니다."));
     document.getElementById("search-extra-wrap").hidden = !extras.length;
     document.getElementById("search-extra-root").innerHTML = extras.map((d) => extraEatHtml(d, true)).join("");

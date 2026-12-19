@@ -1177,10 +1177,7 @@ main [hidden] { display: none !important; }
 .sv-memo__list li { font-size: 0.78rem; color: var(--ink-dim); background: var(--bg-soft); border: 1px solid var(--line-soft); border-radius: 999px; padding: 4px 11px; max-width: 100%; overflow-wrap: anywhere; }
 .sv-memo__list a { color: var(--navy-700); font-weight: 700; text-decoration: none; margin-left: 2px; }
 
-/* v0.11.6: 모바일(640px 미만)에서는 기념품 섹션 제목을 "03 기념품 체크리스트 · 38개"로 간결하게 */
-@media (max-width: 639px) {
-  .souv-title-en, .souv-count-detail { display: none; }
-}
+/* v0.11.6 모바일 제목 축약 규칙은 제목에서 개수 문구를 뺀 뒤(GUIDE 문구 정리) 필요 없어 삭제했습니다. */
 
 /* v0.11.7: 추가 맛집 — 사진 카드 그리드 아래 정보형 목록 (그리드 전체 너비 · 모바일 1열) */
 #region-extra-root:empty { display: none; }
@@ -1252,3 +1249,107 @@ main [hidden] { display: none !important; }
 /* v0.11.9 — 새 그리드(통신 · 결제 등록 · 공항 경로 · 이동 · 짐)에도 .card + .card 여백이 붙어 PC에서 같은 행 카드가 어긋나던 것 정리 */
 #connectivity-points-root > .card, #packing-root > .card, #getting-around-root > .card,
 #payment-setup-root .grid > .card, #airport-root .grid > .card { margin-top: 0; }
+
+/* ===== v0.12.0 SCHEDULE — 일정 구분 태그 · 단체 장소(식당/탐방지) ===== */
+.sched-item__kind { font-size: 0.66rem; white-space: normal; }
+.sched-venue { flex: 1 0 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-soft); }
+.sched-venue__name { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--navy-900); font-size: 0.9rem; }
+.sched-venue__name svg { width: 14px; height: 14px; flex-shrink: 0; }
+.sched-venue__zh { font-size: 0.82rem; color: var(--ink-dim); margin-top: 2px; }
+.sched-venue__addr { font-size: 0.8rem; color: var(--ink); margin: 4px 0 8px; word-break: break-word; }
+.org-visit__place-tbd { margin: 4px 0 6px; padding: 6px 10px; border-radius: 8px; background: var(--tbd-bg); color: var(--tbd); font-size: 0.8rem; font-weight: 700; }
+.org-visit__program { margin-top: 12px; }
+.org-visit__program ol.org-visit__notes ul { margin: 2px 0 4px; padding-left: 1.1em; list-style: disc; }
+
+/* ===== v0.12.0 SCHEDULE 구조 개선 — 01 전체 일정표(.sg) · 02 날짜별 상세 + 기관 카드(.org-card) =====
+   데이터는 ITINERARY · ORGS 그대로 사용합니다(itinerary.html renderOverview / dayOrgsHtml). */
+.sg-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.sg-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; line-height: 1.5; border: 1px solid transparent; white-space: nowrap; }
+.sg-tag--visit { background: var(--confirmed-bg); color: var(--confirmed); }
+.sg-tag--group { background: rgba(72,99,181,0.12); color: var(--navy-700); }
+.sg-tag--meal  { background: rgba(217,96,63,0.12); color: var(--coral); }
+.sg-tag--free  { background: var(--bg-soft); border-color: var(--line); color: var(--ink-dim); }
+.sched-item__kind { font-size: 0.68rem; }
+
+.sg { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.sg-corner, .sg-rowhead { display: none; }
+.sg-dayhead { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: var(--navy-900); color: #fff; text-decoration: none; }
+.sg-dayhead[style*="order:0;"] { margin-top: 0; }
+.sg-dayhead__label { font-family: var(--font-mono); font-weight: 800; font-size: 0.95rem; }
+.sg-dayhead__date { font-family: var(--font-mono); font-size: 0.82rem; opacity: 0.85; }
+.sg-cell { display: grid; grid-template-columns: 2.8em minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.sg-cell__slot { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--navy-600); padding-top: 4px; }
+.sg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
+.sg-empty { color: var(--ink-faint); font-size: 0.85rem; padding-top: 3px; }
+.sg-item { display: flex; flex-direction: column; gap: 1px; padding: 6px 9px; border-radius: 8px; border-left: 4px solid var(--line); background: var(--bg-soft); font-size: 0.88rem; line-height: 1.45; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.sg-item__cat { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; }
+.sg-item__pre { font-size: 0.74rem; font-weight: 700; color: var(--ink-faint); }
+.sg-item__org { font-weight: 800; color: var(--navy-900); text-decoration: none; border-bottom: 1px solid currentColor; align-self: flex-start; }
+.sg-item__place { font-size: 0.78rem; color: var(--ink-dim); }
+.sg-item__place--tbd { color: var(--tbd); font-weight: 700; }
+.sg-item--visit { border-left-color: var(--confirmed); background: var(--confirmed-bg); }
+.sg-item--visit .sg-item__cat { color: var(--confirmed); }
+.sg-item--group { border-left-color: var(--navy-600); background: rgba(72,99,181,0.10); }
+.sg-item--group .sg-item__cat { color: var(--navy-700); }
+.sg-item--meal { border-left-color: var(--coral); background: rgba(217,96,63,0.09); }
+.sg-item--meal .sg-item__cat { color: var(--coral); }
+.sg-item--free { border-left-color: var(--line); background: var(--bg-soft); border-left-style: dashed; }
+.sg-item--free .sg-item__cat { color: var(--ink-dim); }
+.sg-item--move { border-left-color: var(--ink-faint); background: transparent; }
+.sg-item--move .sg-item__cat { color: var(--ink-faint); }
+
+@media (min-width: 900px) {
+  /* PC: 시간대(행) × 5일(열) 표. 인라인 grid-column/row 위치를 사용합니다. */
+  .sg { grid-template-columns: 3.4em repeat(var(--sg-days, 5), minmax(0, 1fr)); gap: 6px; }
+  .sg > * { order: 0 !important; }
+  .sg-corner { display: block; }
+  .sg-rowhead { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--navy-700); background: var(--bg-soft); border-radius: 10px; }
+  .sg-dayhead { margin-top: 0; flex-direction: column; align-items: center; gap: 0; padding: 8px 6px; }
+  .sg-cell { display: block; padding: 6px; }
+  .sg-cell__slot { display: none; }
+  .sg-item { font-size: 0.84rem; }
+}
+
+.day-stack { display: grid; gap: 16px; }
+.day-stack > .card { scroll-margin-top: 70px; }
+.day-orgs { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.day-orgs__title { font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); letter-spacing: 0.06em; margin-bottom: 8px; }
+.org-card { scroll-margin-top: 70px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.org-card + .org-card { margin-top: 10px; }
+.org-card__head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+.org-card .org-visit__type { margin: 0 0 4px; }
+.org-card .org-visit__core { margin: 0 0 6px; padding-left: 1.1em; font-size: 0.88rem; color: var(--ink); line-height: 1.55; }
+.org-card__place { margin: 0 0 8px; font-size: 0.76rem; color: var(--ink-dim); word-break: break-word; }
+.org-card__place-tbd { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--tbd-bg); color: var(--tbd); font-weight: 700; }
+.org-card .org-visit { margin: 0; padding: 8px 10px; }
+.org-card__more { font-size: 0.84rem; font-weight: 700; color: var(--navy-700); }
+@media (max-width: 899px) { .sg > * { grid-column: auto !important; grid-row: auto !important; } }
+.day-stack > .card + .card { margin-top: 0; }
+
+/* ===== v0.13.0 GUIDE 전체 지도 — 일러스트 + HTML 지역 표시 ===== */
+.guide-map-wrap--overview:has(.ovi:not([hidden])) { background: none; border: 0; padding: 0; box-shadow: none; }
+.ovi { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #f6ecdc; border: 1px solid var(--line); }
+.ovi__img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; user-select: none; }
+.ovi-region { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; padding: 4px; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ovi-region__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--navy-800); box-shadow: 0 0 0 2px #fffaf2, 0 0 0 3.5px var(--navy-800); flex-shrink: 0; transition: transform .15s ease; }
+.ovi-region__name { font-size: .86rem; font-weight: 800; color: var(--navy-950); white-space: nowrap; line-height: 1.2; letter-spacing: .01em;
+  text-shadow: 0 0 2px #fff8ee, 0 0 3px #fff8ee, 0 0 4px #fff8ee, 0 0 6px #fff8ee; border-bottom: 1.5px solid transparent; }
+.ovi-region--left { flex-direction: row-reverse; transform: translate(calc(-100% + 8.5px), -50%); }
+.ovi-region--right { transform: translate(-8.5px, -50%); }
+.ovi-region--top { flex-direction: column-reverse; gap: 3px; transform: translate(-50%, calc(-100% + 8.5px)); }
+.ovi-region--bottom { flex-direction: column; gap: 3px; transform: translate(-50%, -8.5px); }
+.ovi-region:hover .ovi-region__name, .ovi-region:focus-visible .ovi-region__name { border-bottom-color: var(--navy-800); }
+.ovi-region:hover .ovi-region__dot, .ovi-region:focus-visible .ovi-region__dot { transform: scale(1.25); }
+.ovi-region:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 2px; border-radius: 6px; }
+.ovi-region.is-active .ovi-region__name { color: var(--coral); border-bottom-color: var(--coral); }
+.ovi-region.is-active .ovi-region__dot { background: var(--coral); box-shadow: 0 0 0 2px #fffaf2, 0 0 0 3.5px var(--coral); }
+.ovi-out { position: absolute; left: 2.2%; top: 2.6%; padding: 4px 2px; border: 0; border-bottom: 1px solid var(--navy-600); background: none; font-size: .82rem; font-weight: 700; color: var(--navy-900); cursor: pointer; text-shadow: 0 0 3px #fff8ee, 0 0 5px #fff8ee; }
+.ovi-out.is-active { color: var(--coral); border-color: var(--coral); }
+.ovi-note { margin: 6px 2px 0; font-size: .72rem; color: var(--ink-faint); line-height: 1.5; }
+@media (max-width: 520px) {
+  .ovi-region { padding: 3px; gap: 4px; }
+  .ovi-region__name { font-size: .76rem; }
+  .ovi-region__dot { width: 8px; height: 8px; }
+  .ovi-out { font-size: .74rem; }
+  .ovi-out__long { display: none; }
+}

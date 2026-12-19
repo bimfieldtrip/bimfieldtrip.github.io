@@ -1,8 +1,37 @@
-# Shanghai Field Trip Hub — v0.11.10 · 공개 숙소 정보 제거 (MY TRIP 전용)
+# Shanghai Field Trip Hub — v0.13.0 · GUIDE 일러스트 전체 지도 (2026-12-19)
+
+## 🗺 v0.13.0 — SHANGHAI GUIDE 전체 지도 일러스트 · 문구 정리 (GUIDE만 수정)
+
+- **전체 지도(지역 선택):** Higgsfield로 만든 AI 일러스트(4:3, 글자 없음)를 배경으로 쓰고, 지역 표시(점 + 지역명)와 클릭은 HTML로 얹었습니다. 장소 개수 · 캡슐 · 그림자 · 두꺼운 테두리 없음. 지역명은 건물 그림을 가리지 않는 자리에 두고, 좁은 화면에서 겹치면 자동으로 방향을 바꿉니다.
+- **정렬 검증:** 좌표 기준 지도(서 121.4035 · 동 121.5465 · 남 31.170 · 북 31.262)와 겹쳐 황푸강 · 쑤저우허 형태 일치, 랜드마크 그림은 기준점에서 가로 폭의 약 1.5~2.5% 이내.
+- **안내:** 지도 아래 "AI로 만든 일러스트 지도입니다. 실제 축척 · 위치와 다르니 길찾기는 각 장소의 高德地图 버튼을 이용하세요." 표시.
+- **이미지:** `assets/guide/maps/overview-illust-1448.webp`(130 KB) · `-1024.webp`(66 KB), srcset. 이미지를 불러오지 못하면 기존 SVG 스케매틱 지도로 자동 전환.
+- **설정:** `js/data-guide.js`의 `GUIDE_OVERVIEW_ILLUST`(이미지 · 지역 표시 위치). 장소 58곳 · 기념품 38개(사진 카드 36 + 메모 2) 데이터는 변경 없음.
+- **문구 정리:** 기념품 제목 "기념품 체크리스트 · SOUVENIRS"(개수 · "기존 33 + 추가 5" 삭제), 기념품 카드 "추가 후보" 표시 삭제, "추가 맛집" → "맛집 더 보기", 하단 "REGION-FIRST" 삭제. 실사/AI 이미지 구분 · 출처 · "구매처 확인 필요"는 유지.
+- **유지:** 지역별 상세 지도(개선은 추후), 검색 · 필터 · 카드 연결 · 高德地图 · 기념품 구매처 연결.
+- 수정 파일: `guide.html` · `js/data-guide.js` · `css/style.css`(끝에 v0.13.0 블록, 기념품 모바일 제목 규칙 삭제) · `assets/guide/maps/overview-illust-*.webp` · `README.md`.
+
 
 KAIST BIM Shanghai Field Trip(2026.12.27~12.31)을 위한 **공개 여행 안내 허브**입니다.
 "상하이에서 무엇을 하고, 무엇을 준비하고, 어디를 볼 수 있는가"에만 집중하며, 실제 참가자 운영
 (체크인·버스 탑승·룸 배정·택시팀·정산 등)은 별도의 Private Participant Portal에서 처리합니다.
+
+## 📅 v0.12.0 — 출국 전 공식 일정 업데이트 (2026-12-19 · HOME · SCHEDULE · PREP)
+
+기준 자료: 2026-12-19 받은 「KAIST BIM 겨울 중국(상하이) 해외현장학습 프로그램 2026년 12월 일정표 - 1안」(주최측 확인: **최종 확정본**), 단체 석식 예약 확인(12/27 Hakkasan · 12/30 蝶园宴会厅 신천지점).
+
+- **방문기관 6 → 7곳 (`js/data-trip.js` `ORGS`):** Shanghai Jiao Tong University 카드 삭제. 중국과학원 상하이규산염연구소(SICCAS, 12/29 오전) · SS&C Intralinks Greater China Team(12/30 오전) 카드 신규 작성(공식 홈페이지 · 공식 발표 기준, 확인일 2026-12-19). Nona Biosciences를 12/30 오전 → **12/28 오후**(Harbour BioMed와 한 일정)로 이동. Harbour BioMed · Nona · WuXi 카드의 일정 관련 문구 수정.
+- **미확정 방문 장소 구분 (`ORGS[].visitPlace: "tbd"`):** Nona Biosciences · Harbour BioMed · SS&C Intralinks는 실제 방문 장소가 확정되지 않았습니다(SICCAS는 아래 추가 확인으로 확정). 카드의 주소 제목을 "기관 공식 주소 · 참고용 (방문 장소 아님)"으로 바꾸고 "정확한 방문 장소는 추후 안내합니다" 안내를 붙였습니다. 복사 · 지도 버튼도 "기관 주소"로 표시합니다. SCHEDULE 일정 줄과 방문 회사 목록에도 "방문 장소 추후 안내"가 붙습니다. Biointron · Med-Fine Capital · WuXi Biologics는 기존 방문지 주소 표시 그대로입니다.
+- **날짜별 일정 (`ITINERARY`):** 점심(조별 · 개별), 저녁 프로그램(탐방 준비회의 · 산학협력 교류 간담회 · 산업협력 교류 간담회 · 성과 공유 및 종합 평가회의), 12/30 오후 대한민국 임시정부 청사 단체 탐방 반영. HOME Trip at a Glance(`summary`)와 SCHEDULE이 같은 데이터를 씁니다.
+- **단체 장소 (`VENUES` 신규):** 12/27 Hakkasan(外滩18号5楼) · 12/30 蝶园宴会厅（上海新天地店）· 임시정부 청사. 이름 · 주소 · 高德 링크 · 주소 복사만 표시합니다. **예약자 · 인원 · 예약 시각 · 연락처 · 결제 정보는 넣지 않았습니다.** 12/28 · 12/29 교류 간담회는 일정만 두고 "장소는 추후 안내"로 표시합니다(`venueNote`). 蝶园 주소는 예약 안내 본문 표기(黄浦区兴业路123弄6-7号新天地时尚1期五楼) 그대로이며, 지도 앱의 다른 층 · 호수 표기는 반영하지 않았습니다.
+- **SCHEDULE 화면 (`itinerary.html` · `css/style.css` 끝 블록):** 항목마다 `공식 방문 / 단체 프로그램 / 조별 · 개별` 태그와 단체 장소 박스를 추가했습니다. 기존 카드 · 접이식 · 링크 구조는 그대로입니다.
+- **PREP 02 무비자:** 한국 등 49개국 일방적 무비자 **2028-12-31 24시까지** 연장. 출처는 중국 외교부 영사국 공지 원문(「关于延长单方面免签政策的通知」, 2026-12-01, cs.mfa.gov.cn)입니다. 온라인 입국신고서 안내는 공식 안내와 같아 변경 없음.
+- **운영진 추가 확인 반영(2026-12-19):** SICCAS 방문지를 **창닝 캠퍼스**(上海市长宁区定西路1295号)로 확정하고 참고용 표시 · 자딩 캠퍼스 주소를 삭제했습니다. SS&C Intralinks 주소를 "15F, Hang Seng Bank Tower, No. 1000 Lujiazui Ring Road, Shanghai"로 고쳤습니다(방문 장소 추후 안내 표시는 유지). Nona Biosciences · Harbour BioMed는 공동 방문 장소가 미확정이라 참고용 표시를 유지합니다.
+- **WuXi Biologics 방문 프로그램 (`ORGS[].program`):** 기업 측 제공 프로그램(Welcome & Introduction → WuXi Biologics Introduction → Shanghai Fengxian Site Tour[Exhibition Hall and Remote Smart Lab · CCPD · DSPD · NPP] → XDC Capability Overview → 교류 간담회)을 FIELD VISITS 카드의 접이식 영역으로 추가했습니다. 세부 시각 · 발표자 이름은 넣지 않았고, 변경될 수 있다는 안내를 붙였습니다. 방문일은 12/29 그대로입니다.
+- **SCHEDULE 정보 구조 개선 (`itinerary.html` · `css/style.css` 끝 블록):** 01 FULL SCHEDULE — 12/27~31 전체 일정표(PC: 오전 · 오후 · 저녁 × 5일 표, 900px 미만: 날짜별 세로 배치, 펼침 없이 전부 표시). 공식 방문(초록) · 단체 프로그램(남색) · 식사 · 교류(코랄) · 개인 · 조별(회색 점선) · 이동을 색과 글자로 구분하며, 점심은 오후 칸 맨 위, 시간대 없는 항공 이동은 오전 칸에 둡니다. 02 DAY BY DAY · FIELD VISITS — 기존 FIELD VISITS 섹션을 없애고 날짜별 상세 일정 바로 아래에 그날의 기관 카드를 둡니다. 카드는 기관명 · 날짜 · 유형 · 핵심 사업 · 방문지(또는 '방문 장소 추후 안내')를 항상 보여 주고, 소개 · 방문 안내 · 방문 프로그램 · 주소 · 지도 · 출처는 '자세히' 접이식에 그대로 있습니다. 전체 일정표 · 상세 일정의 기관명과 기존 `itinerary.html#org-…` 딥링크는 해당 카드로 이동해 '자세히'를 펼칩니다. 일정표는 `ITINERARY` · `ORGS`에서 그려지며 별도 데이터가 없습니다. 원본 일정표 이미지는 저장소에 올리지 않았습니다.
+- **방문 회사 목록(`host-orgs.html`):** 개수 문구(6 → 7곳)와 하단 버전만 수정.
+- **수정하지 않음:** GUIDE(`guide.html` · `js/data-guide.js` · 이미지), 중국어 회화 · MP3, MY TRIP(`js/config.js`) · 로그인, PREP 체크리스트 id · 저장 키. 숙소 · 참가자 · 항공편 · 집합 시간 · 방 배정 정보는 추가하지 않았습니다(v0.11.10 원칙 유지).
+- 수정 파일: `js/data-trip.js` · `itinerary.html` · `index.html`(버전 표기) · `prep.html`(버전 표기) · `host-orgs.html` · `css/style.css` · `README.md`.
 
 ## 🧭 2026-11-06 — 참가자용 PREP에서 ASK/Q&A 연결 제거
 

@@ -996,6 +996,26 @@ GUIDE_SPOTS.forEach((s) => {
 // ov: 전체 스케매틱 지도(800x560) 위 지역 중심 좌표.
 // map: 지역 상세 스케매틱 지도(800x460) — roads/water는 대략적인 상대 위치이며 비례 지도가 아닙니다.
 // pins: spot id → [x, y] (지역 상세 지도 좌표). 정확한 위치는 카드의 高德地图 버튼으로 확인.
+// ===== v0.13.0 · 전체 지도 = AI 일러스트(Higgsfield) + HTML 지역 표시 =====
+// 이미지: 4:3, 글자 없음. 지도 범위(서 121.4035 · 동 121.5465 · 남 31.170 · 북 31.262)는 tools/guide_geo.json 의 overview 와 같습니다.
+// 정렬 검증(2026-12-19): 황푸강 · 쑤저우허 형태가 좌표 기준 지도와 일치, 랜드마크 그림은 기준점에서 가로 폭의 약 1.5~2.5% 이내.
+// regions: [x%, y%, 라벨 방향] — 점은 그 지역 쪽 빈 자리(그림을 가리지 않는 곳)에 두었습니다. 정확한 위치 기준이 아닙니다.
+const GUIDE_OVERVIEW_ILLUST = {
+  srcset: [["assets/guide/maps/overview-illust-1024.webp", 1024], ["assets/guide/maps/overview-illust-1448.webp", 1448]],
+  ratio: "4 / 3",
+  alt: "상하이 중심부 일러스트 지도 — 황푸강과 쑤저우허, 와이탄 · 동방명주 · 상하이타워 · 정안사 · 우캉맨션 · 쉬자후이 성당 · 룽화탑 등 랜드마크",
+  regions: {
+    "1000-trees": [32.0, 14.0, "top"],
+    "north-bund": [66.3, 11.6, "left"],
+    "bund": [45.6, 24.6, "left"],
+    "pudong": [77.2, 23.5, "right"],
+    "jingan": [26.4, 45.6, "left"],
+    "xintiandi": [55.8, 51.8, "right"],
+    "wukang-anfu": [31.2, 53.6, "right"],
+    "xuhui": [29.0, 74.0, "right"],
+  },
+};
+
 const GUIDE_REGIONS = [
   {
     key: "bund", short: "와이탄", name_ko: "와이탄 · 난징동루 · 예원", name_en: "BUND · NANJING EAST · YUYUAN",
