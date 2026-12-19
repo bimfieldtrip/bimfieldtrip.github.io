@@ -1583,3 +1583,15 @@ p, li, dd { line-height: 1.6; }
 /* v0.14.1 — 영문 하단 메뉴 라벨: 단어 중간 줄바꿈 방지 */
 .bottom-nav__link { letter-spacing: 0; padding-left: 0; padding-right: 0; }
 .bottom-nav__link span { font-size: 0.6875rem; line-height: 1.25; text-align: center; word-break: keep-all; overflow-wrap: normal; }
+
+/* v0.14.2 — 헤더 로고: 넙죽이 배지 + 글씨 크기 (PC 18/14px, 모바일은 2줄로 잘림 없이) */
+.brand__mark { width: 40px; height: 40px; }
+.brand__mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.brand__text { font-size: 1.125rem; line-height: 1.2; }
+.brand__sub { font-size: 0.875rem; line-height: 1.25; }
+@media (max-width: 859px) {
+  .brand { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 9px; row-gap: 1px; align-items: center; }
+  .brand__mark { width: 36px; height: 36px; grid-row: 1 / span 2; }
+  .brand__text { font-size: 1.125rem; align-self: end; }
+  .brand__sub { display: block; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: start; }
+}

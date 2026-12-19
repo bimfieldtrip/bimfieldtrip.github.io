@@ -1,0 +1,29 @@
+{
+  "name": "BIM Shanghai Field Trip",
+  "short_name": "BIM Shanghai",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#12224a",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/icons/shanghai-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/shanghai-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/shanghai-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -35,17 +35,9 @@ function icon(name) {
   return ICONS[name] || "";
 }
 
-// ---------- 브랜드 마크 (KAIST BIM 로고 대체 — 텍스트+아이콘 조합, 공식 로고 변형 아님) ----------
+// ---------- 브랜드 마크 (상하이 넙죽이 배지) ----------
 function brandMarkSVG() {
-  return `<svg viewBox="0 0 32 32" fill="none">
-    <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.2" opacity="0.3"/>
-    <circle cx="16" cy="8.5" r="1.8" fill="#1a2c5c"/>
-    <circle cx="9" cy="20" r="1.8" fill="#4863b5"/>
-    <circle cx="23" cy="20" r="1.8" fill="#4863b5"/>
-    <line x1="16" y1="8.5" x2="9" y2="20" stroke="currentColor" stroke-width="1" opacity="0.4"/>
-    <line x1="16" y1="8.5" x2="23" y2="20" stroke="currentColor" stroke-width="1" opacity="0.4"/>
-    <line x1="9" y1="20" x2="23" y2="20" stroke="currentColor" stroke-width="1" opacity="0.4"/>
-  </svg>`;
+  return `<img src="assets/icons/shanghai-badge.png?v=1" alt="" width="40" height="40" decoding="async" />`;
 }
 
 // ---------- Hero 그래픽: interactive layer (network + travel route + 비행기) ----------

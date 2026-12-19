@@ -1,4 +1,12 @@
-# Shanghai Field Trip Hub — v0.14.1 · 영문 UI 복원 · SCHEDULE 표 정리 (2026-12-19)
+# Shanghai Field Trip Hub — v0.14.2 · 넙죽이 아이콘 · 헤더 로고 (2026-12-19)
+
+## 🐟 v0.14.2 — 넙죽이 아이콘 · 헤더 로고 글씨 (2026-12-19)
+
+- `assets/icons/` 추가(최종 넙죽이 아이콘 세트). 헤더 심볼을 `shanghai-badge.png`로 교체(PC 40px · 모바일 36px).
+- 모든 공개 HTML: 기존 SVG data URI favicon 제거 → `favicon.ico` · `favicon-32.png`, Apple Touch Icon `shanghai-app-180.png`, `manifest.webmanifest` 연결(아이콘 링크 `?v=1`).
+- `manifest.webmanifest` 신규(이름 BIM Shanghai Field Trip, 192 · 512 · maskable 512). 서비스 워커 · 오프라인 기능 없음.
+- 헤더 글씨: KAIST BIM 18px, Shanghai Field Trip Hub 14px(PC). 모바일은 두 줄(18px / 13px)로 헤더 높이 안에 표시.
+- 기존 홈 화면 바로가기는 아이콘이 자동으로 바뀌지 않을 수 있음 → 바로가기를 삭제 후 다시 추가.
 
 ## 🔧 v0.14.1 — 영문 UI 복원 · SCHEDULE 표 정리 · 12/27 일정 · 방문기관 주소 (2026-12-19)
 
