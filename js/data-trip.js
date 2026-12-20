@@ -440,7 +440,9 @@ const PLACES = [
 //   v0.14.3: 7개 방문기관 모두 중문·영문 주소 병기(2026-12-20 주최측 안내 방문지 주소 기준). Nona · Harbour BioMed는 같은 방문지(쉬후이 펑린로)입니다.
 // v0.11.7 모바일 가독성: core[](핵심 사업 2~3줄)는 위 intro·sections에 이미 있는 내용만 짧게 옮긴 요약입니다.
 //   카드를 펼치면 intro 첫 문장 + core + 주소·버튼이 먼저 보이고, intro 나머지·sections·keywords·facility는
-//   카드 안의 '기술 · 사업모델 · 공개 협력 자세히' 접이식 영역에 들어갑니다(itinerary.html orgCardHtml).
+//   (v0.15.0) SCHEDULE 전체 일정표에서 기관명을 누르면 상세정보가 열립니다(모바일 인라인 · PC 모달, itinerary.html orgDetailHtml).
+//   bimFocus[]: 위 공개자료 범위 안에서 정리한 'BIM 현장학습 관점에서 주목할 부분'입니다(추정 · 비공개 정보 없음).
+//   photos[]: 사용 가능한 실제 사진을 확보한 경우에만 {src, alt, credit, url}로 넣습니다(없으면 사진 영역 자체를 표시하지 않음).
 const ORGS = [
   {
     id: "biointron",
@@ -469,6 +471,10 @@ const ORGS = [
       { label: "공개된 사업 성과", items: [
         "공식 연혁: 2021년 시리즈 A(약 1억 위안), 2022년 시리즈 B(5억 위안) 투자 유치, 2025년 A주 상장 추진 언급",
       ] },
+    ],
+    bimFocus: [
+      "고객사 대신 연구를 수행하는 항체 CRO의 사업모델 — 서열에서 정제 항체까지 약 2주라는 납기와 ISO 9001 품질체계를 서비스 경쟁력으로 내세웁니다(공식 홈페이지).",
+      "연구 서비스 외에 CHO 세포주(CHOK1BN) 상업 라이선스를 별도 수익원으로 둔 구조입니다.",
     ],
     keywords: ["Antibody Discovery", "VHH", "Single B Cell Screening", "Antibody Humanization", "HTP Recombinant Antibody Production", "Developability Assessment"],
     notes: [
@@ -505,6 +511,10 @@ const ORGS = [
         "제품을 만드는 회사가 아니라 성장 단계의 헬스케어 기업에 자금을 투자하는 투자기관입니다.",
         "공식 홈페이지 기준 상하이에 본사를 두고 중국 내 헬스케어 기업에 투자합니다.",
       ] },
+    ],
+    bimFocus: [
+      "제조 · 연구 현장이 아닌 투자자의 시각에서 바이오 · 헬스케어 기업을 보는 방문처입니다.",
+      "헬스케어 산업 경력과 벤처캐피털 투자 경험을 함께 갖춘 운영팀 구성을 강조합니다(공식 홈페이지).",
     ],
     keywords: ["Healthcare Investment", "Life Sciences", "Venture Capital", "Biotech"],
     notes: [
@@ -545,10 +555,14 @@ const ORGS = [
         "2023년 12월: MSLN 표적 ADC 후보물질 HBM9033의 글로벌 권리를 Pfizer에 이전하는 계약 보도 (선급·단기 마일스톤 5,300만 달러 + 잠재 마일스톤 최대 10억 달러)",
       ] },
     ],
+    bimFocus: [
+      "모회사의 항체 플랫폼(Harbour Mice®)을 외부 고객 서비스로 사업화한 자회사 구조입니다 — 같은 기술을 자체 신약개발(모회사)과 서비스(자회사)로 나눠 활용합니다.",
+      "서비스 · 플랫폼 접근 제공과 후보물질 권리 이전(Pfizer 계약) 등 여러 수익 방식을 함께 운영합니다.",
+    ],
     keywords: ["Idea to IND", "Harbour Mice®", "Antibody Screening", "Antibody Engineering", "Bispecific / Multispecific", "ADC"],
     notes: [
       "모회사 Harbour BioMed와 같은 일정(12/28 오후)으로 방문합니다. 공식 일정표 표기는 'Nona Biosciences/Harbour BioMed'이며, 두 회사는 같은 Harbour Mice® 플랫폼을 사용합니다.",
-      "이번 방문 장소는 Harbour BioMed와 같은 곳(쉬후이 펑린로 388호 펑린국제센터 1기 B동 6층)입니다.",
+      "이번 방문 장소는 Harbour BioMed와 같은 곳입니다.",
       "같은 날 저녁 Nona Biosciences · Harbour BioMed 관계자가 참석 예정인 산학협력 교류 간담회가 있습니다.",
     ],
     address: "6F, Tower B, Fenglin International Phase I, No. 388 Fenglin Road, Xuhui District, Shanghai, China",
@@ -591,6 +605,10 @@ const ORGS = [
         "베이징에 Harbour BioMed–AstraZeneca 이노베이션 랩을 운영합니다(공식 홈페이지).",
       ] },
     ],
+    bimFocus: [
+      "자체 파이프라인 개발과 글로벌 협력 · 라이선싱을 병행하는 플랫폼 기반 바이오텍 모델입니다.",
+      "같은 날 방문하는 자회사 Nona Biosciences와 비교하면 같은 플랫폼의 두 가지 사업화 방식을 볼 수 있습니다.",
+    ],
     keywords: ["Harbour Mice®", "HCAb", "HBICE®", "HCAb PLUS™", "Immunology", "Oncology"],
     notes: [
       "100% 자회사 Nona Biosciences와 같은 일정(12/28 오후) · 같은 장소로 방문합니다.",
@@ -628,6 +646,10 @@ const ORGS = [
         "상하이 창닝(长宁) · 자딩(嘉定), 장쑤성 타이창(太仓)에 캠퍼스를 운영합니다(2026 유학생 모집 안내). 이번 방문지는 창닝 캠퍼스입니다.",
         "국가급 무기재료 시험센터를 두고, 학술지 《无机材料学报》와 npj Computational Materials를 발행합니다(같은 안내).",
       ] },
+    ],
+    bimFocus: [
+      "국가 연구소가 기초연구 → 응용연구 → 공학화 · 산업화로 이어지는 체계를 어떻게 운영하는지 볼 수 있는 방문처입니다.",
+      "생체재료 · 조직공학 연구센터의 의료용 소재(티타늄 합금 · PEEK 표면개질) 연구는 의료기기 분야와 연결됩니다.",
     ],
     keywords: ["Inorganic Materials", "Advanced Ceramics", "Biomaterials", "Tissue Engineering", "Materials Science"],
     notes: [
@@ -670,7 +692,7 @@ const ORGS = [
     ],
     facility: {
       title: "Shanghai Fengxian 시설",
-      text: "Shanghai Fengxian은 공식 홈페이지 사업장 목록에 올라 있는 상하이 거점 중 하나입니다(상하이에는 Waigaoqiao FTZ, Lingang 등 별도 거점도 있음). 2018년 회사 발표에 따르면 펑셴 부지는 바이오의약품 발굴·개발과 임상·상업 생산을 한 곳에 통합하는 혁신 센터로 계획되었습니다. 견학 구성은 위 '방문 프로그램'을 참고하세요.",
+      text: "Shanghai Fengxian은 공식 홈페이지 사업장 목록에 올라 있는 상하이 거점 중 하나입니다(상하이에는 Waigaoqiao FTZ, Lingang 등 별도 거점도 있음). 2018년 회사 발표에 따르면 펑셴 부지는 바이오의약품 발굴·개발과 임상·상업 생산을 한 곳에 통합하는 혁신 센터로 계획되었습니다. 견학 구성은 아래 '방문 프로그램'을 참고하세요.",
     },
     // v0.12.0 — 기업 측 제공 방문 프로그램(세부 시각 · 발표자 이름은 공개하지 않음)
     program: {
@@ -689,6 +711,10 @@ const ORGS = [
         { text: "교류 간담회" },
       ],
     },
+    bimFocus: [
+      "발굴 · 개발 · cGMP 생산을 한 회사 안에서 제공하는 CRDMO 모델 — 단계 간 이관 없이 이어지는 '엔드투엔드' 서비스가 핵심 경쟁력입니다.",
+      "시설 견학 구간(세포배양 공정개발 → 정제 공정개발 → Non-GMP 파일럿 플랜트)에서 개발 단계 공정이 생산 규모로 넘어가는 흐름을 볼 수 있습니다.",
+    ],
     keywords: ["CRDMO", "Biologics", "Process Development", "cGMP Manufacturing", "Quality"],
     notes: [
       "방문지는 장쑤성 우시(无锡)시가 아니라 상하이 펑셴구(奉贤区)입니다.",
@@ -727,6 +753,10 @@ const ORGS = [
         "SS&C Intralinks는 2006년부터 홍콩을 거점으로 중화권 사업을 해 왔다고 소개합니다(InvestHK 사례 소개).",
         "SS&C Technologies 공식 홈페이지에는 상하이 · 베이징 · 홍콩 사무소가 게재되어 있습니다.",
       ] },
+    ],
+    bimFocus: [
+      "바이오 기업의 M&A · 투자 유치 · 라이선스 거래에서 민감한 문서를 공유하는 가상 데이터룸(VDR)의 역할을 볼 수 있습니다.",
+      "금융 · 헬스케어 소프트웨어 기업 SS&C 계열로, 바이오 산업을 거래 · 데이터 인프라 측면에서 보는 방문처입니다.",
     ],
     keywords: ["Virtual Data Room", "M&A Due Diligence", "Capital Markets", "Alternative Investments", "FinTech"],
     notes: [

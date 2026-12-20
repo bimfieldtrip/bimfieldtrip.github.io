@@ -1603,3 +1603,41 @@ p, li, dd { line-height: 1.6; }
 
 /* v0.14.3 — 페이지 상단 설명 문단: 콘텐츠 너비를 그대로 사용 */
 .page-head__desc { max-width: none; }
+
+/* v0.15.0 — SCHEDULE: 전체 일정표에서 기업 상세정보 열기 (모바일 인라인 아코디언 · PC 모달) */
+button.sg-item__org {
+  display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; max-width: 100%;
+  margin: 0; padding: 2px 0; background: none; border: 0; cursor: pointer;
+  font: inherit; font-weight: 800; color: var(--navy-900); text-align: left; line-height: 1.4;
+}
+button.sg-item__org:hover { color: var(--navy-600); }
+.sg-item__chev { display: inline-flex; flex-shrink: 0; width: 14px; height: 14px; color: var(--ink-faint); transition: transform .15s ease; }
+.sg-item__chev svg { width: 100%; height: 100%; transform: rotate(90deg); }
+button.sg-item__org[aria-expanded="true"] .sg-item__chev { transform: rotate(180deg); }
+.org-detail { margin: 6px 0 2px; padding: 12px 0 2px; border-top: 1px solid var(--line-soft); font-size: 0.9375rem; word-break: normal; overflow-wrap: anywhere; }
+.org-detail[hidden] { display: none; }
+.org-detail > .org-visit__label:first-child, .org-detail__type + .org-visit__label { margin-top: 10px; }
+.org-detail__type { margin: 0; font-weight: 700; color: var(--navy-800); font-size: 0.9375rem; }
+.org-detail__photos { display: grid; gap: 6px; margin: 0 0 12px; }
+.org-detail__photos--2 { grid-template-columns: 1fr 1fr; }
+.org-detail__photos figure { margin: 0; border-radius: 10px; overflow: hidden; background: var(--bg-soft); aspect-ratio: 16 / 10; }
+.org-detail__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.org-detail__focus { margin-top: 16px; padding: 2px 12px 10px; border-radius: 10px; background: var(--bg-soft); }
+.org-detail__focus .org-visit__label { margin-top: 10px; color: var(--navy-700); }
+.org-detail .org-visit__notes ol, .org-detail ol.org-visit__notes ul { list-style: disc; margin: 2px 0 4px; padding-left: 1.1em; }
+.org-detail .btn-row .btn, .org-modal .btn-row .btn { word-break: keep-all; }
+
+.org-modal { width: min(760px, calc(100vw - 48px)); max-height: min(86vh, 900px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); box-shadow: var(--shadow-lift); overflow: hidden; }
+.org-modal[open] { display: flex; flex-direction: column; }
+.org-modal::backdrop { background: rgba(11, 23, 48, 0.55); }
+.org-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 22px 14px; border-bottom: 1px solid var(--line); }
+.org-modal__title { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); line-height: 1.3; }
+.org-modal__meta { margin-top: 2px; font-size: 0.875rem; color: var(--ink-faint); }
+.org-modal__close { flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--navy-800); font-size: 1rem; cursor: pointer; }
+.org-modal__close:hover { color: var(--navy-600); }
+.org-modal__body { padding: 16px 22px 22px; overflow-y: auto; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.org-modal__body > .org-detail__type { margin-top: 0; }
+.org-modal__body .org-detail__type + .org-visit__label { margin-top: 12px; }
+.org-detail, .org-modal__body { word-break: keep-all; overflow-wrap: break-word; }
+.org-detail .zh-block__text, .org-detail .zh-block__addr, .org-detail .org-visit__source, .org-modal__body .zh-block__text, .org-modal__body .zh-block__addr, .org-modal__body .org-visit__source { overflow-wrap: anywhere; word-break: normal; }
+.sg-item[id^="org-"] { scroll-margin-top: calc(var(--strip-h) + var(--header-h) + 12px); }
