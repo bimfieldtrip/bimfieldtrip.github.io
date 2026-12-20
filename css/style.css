@@ -1595,3 +1595,11 @@ p, li, dd { line-height: 1.6; }
   .brand__text { font-size: 1.125rem; align-self: end; }
   .brand__sub { display: block; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: start; }
 }
+
+/* v0.14.3 — SCHEDULE 기관명 링크 밑줄 제거(hover는 색상만, 키보드 focus 표시 유지) */
+.sg-item__org, .sched-item__org { border-bottom: 0; text-decoration: none; }
+.sg-item__org:hover, .sched-item__org:hover { color: var(--navy-600); border-bottom: 0; }
+.sg-item__org:focus-visible, .sched-item__org:focus-visible { outline: 2px solid var(--navy-600); outline-offset: 2px; border-radius: 3px; }
+
+/* v0.14.3 — 페이지 상단 설명 문단: 콘텐츠 너비를 그대로 사용 */
+.page-head__desc { max-width: none; }

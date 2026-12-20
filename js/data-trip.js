@@ -437,7 +437,7 @@ const PLACES = [
 //   두 신규 기관은 실제 방문 캠퍼스/사무소가 공개되지 않아 공식 홈페이지 게재 주소와 '확인 필요' 안내를 함께 둡니다.
 // v0.11.7: 참가자 사전 안내용으로 공개자료(공식 홈페이지·공식 발표) 범위에서만 보강했습니다(확인일 2026-10-18).
 //   비공개 공정·설비·고객사·내부 전략에 대한 추정, 현장 관찰 포인트·질문 목록·평가 항목은 넣지 않습니다.
-//   중문 주소는 공식 중문 사이트에서 확인된 곳만 넣었습니다(Med-Fine Capital · Nona Biosciences는 주최측 확인 전 비워 둠).
+//   v0.14.3: 7개 방문기관 모두 중문·영문 주소 병기(2026-12-20 주최측 안내 방문지 주소 기준). Nona · Harbour BioMed는 같은 방문지(쉬후이 펑린로)입니다.
 // v0.11.7 모바일 가독성: core[](핵심 사업 2~3줄)는 위 intro·sections에 이미 있는 내용만 짧게 옮긴 요약입니다.
 //   카드를 펼치면 intro 첫 문장 + core + 주소·버튼이 먼저 보이고, intro 나머지·sections·keywords·facility는
 //   카드 안의 '기술 · 사업모델 · 공개 협력 자세히' 접이식 영역에 들어갑니다(itinerary.html orgCardHtml).
@@ -475,8 +475,8 @@ const ORGS = [
       "방문지는 공식 홈페이지에 게재된 상하이 본사(푸둥 저우푸진 沈梅路)입니다.",
     ],
     address: "No. 1–9, Lane 99, Shenmei Road, Pudong New District, Shanghai, China",
-    address_zh: "上海市浦东新区周浦镇沈梅路99弄1号楼",
-    mapKeyword: "上海市浦东新区周浦镇沈梅路99弄1号楼",
+    address_zh: "同浦智慧产业园（上海市浦东新区沈梅路99弄1-9号）",
+    mapKeyword: "上海市浦东新区沈梅路99弄",
     website: "https://www.biointron.com/",
     sources: [
       { label: "Biointron · About Us", url: "https://www.biointron.com/about-us/" },
@@ -508,11 +508,11 @@ const ORGS = [
     ],
     keywords: ["Healthcare Investment", "Life Sciences", "Venture Capital", "Biotech"],
     notes: [
-      "공식 홈페이지는 중국어로 운영됩니다. 중문 주소는 공식 홈페이지에 게재되어 있지 않아 주최측 안내로 확인할 예정입니다.",
+      "공식 홈페이지는 중국어로 운영됩니다.",
     ],
     address: "Room 3605, SK Tower, No. 150 Yaoyuan Road, Pudong District, Shanghai, China",
-    address_zh: "",
-    mapKeyword: "幂方健康基金 上海",
+    address_zh: "上海市浦东新区耀元路150号上海SK大厦3605室",
+    mapKeyword: "上海市浦东新区耀元路150号上海SK大厦",
     website: "https://www.medfinecapital.com/",
     sources: [
       { label: "Med-Fine Capital · 공식 홈페이지", url: "http://www.medfinecapital.com/mifang_web/index.html" },
@@ -548,13 +548,12 @@ const ORGS = [
     keywords: ["Idea to IND", "Harbour Mice®", "Antibody Screening", "Antibody Engineering", "Bispecific / Multispecific", "ADC"],
     notes: [
       "모회사 Harbour BioMed와 같은 일정(12/28 오후)으로 방문합니다. 공식 일정표 표기는 'Nona Biosciences/Harbour BioMed'이며, 두 회사는 같은 Harbour Mice® 플랫폼을 사용합니다.",
-      "두 회사의 주소가 서로 다릅니다(Nona: 푸둥 차이룬로 · Harbour BioMed: 쉬후이 펑린로). 각 기관 카드에는 해당 기관의 주소를 표시합니다.",
+      "이번 방문 장소는 Harbour BioMed와 같은 곳(쉬후이 펑린로 388호 펑린국제센터 1기 B동 6층)입니다.",
       "같은 날 저녁 Nona Biosciences · Harbour BioMed 관계자가 참석 예정인 산학협력 교류 간담회가 있습니다.",
-      "중문 주소는 공식 홈페이지에서 확인되지 않았습니다. 영문 주소는 Harbour BioMed 공식 연락처 페이지와 같습니다.",
     ],
-    address: "6F, No. 987 Cailun Road, Pilot Free Trade Zone, Shanghai, China",
-    address_zh: "",
-    mapKeyword: "诺纳生物 上海",
+    address: "6F, Tower B, Fenglin International Phase I, No. 388 Fenglin Road, Xuhui District, Shanghai, China",
+    address_zh: "上海市徐汇区枫林路388号枫林国际中心一期B座6楼",
+    mapKeyword: "上海市徐汇区枫林路388号枫林国际中心",
     website: "https://nonabio.com/",
     sources: [
       { label: "Nona Biosciences · Our Company", url: "https://nonabio.com/our-company/" },
@@ -594,11 +593,11 @@ const ORGS = [
     ],
     keywords: ["Harbour Mice®", "HCAb", "HBICE®", "HCAb PLUS™", "Immunology", "Oncology"],
     notes: [
-      "100% 자회사 Nona Biosciences와 같은 일정(12/28 오후)으로 방문합니다.",
+      "100% 자회사 Nona Biosciences와 같은 일정(12/28 오후) · 같은 장소로 방문합니다.",
     ],
     address: "6F, Tower B, Fenglin International Phase I, No. 388 Fenglin Road, Xuhui District, Shanghai, China",
-    address_zh: "上海市徐汇区枫林路388号枫林国际一期B座6楼",
-    mapKeyword: "上海市徐汇区枫林路388号枫林国际一期B座6楼",
+    address_zh: "上海市徐汇区枫林路388号枫林国际中心一期B座6楼",
+    mapKeyword: "上海市徐汇区枫林路388号枫林国际中心",
     website: "https://www.harbourbiomed.com/",
     sources: [
       { label: "Harbour BioMed · About", url: "https://www.harbourbiomed.com/about" },
@@ -732,11 +731,11 @@ const ORGS = [
     keywords: ["Virtual Data Room", "M&A Due Diligence", "Capital Markets", "Alternative Investments", "FinTech"],
     notes: [
       "공식 일정표의 방문 대상 표기는 'SS&C Intralinks Greater China Team'입니다.",
-      "아래 주소는 SS&C 상하이 사무소(항셍은행타워 15층) 주소입니다.",
+      "방문지는 SS&C 상하이 사무소(항셍은행타워 15층 111호)입니다.",
     ],
-    address: "15F, Hang Seng Bank Tower, No. 1000 Lujiazui Ring Road, Shanghai",
-    address_zh: "",
-    mapKeyword: "上海 陆家嘴环路1000号 恒生银行大厦",
+    address: "Unit 111, 15F, Hang Seng Bank Tower, No. 1000 Lujiazui Ring Road, Pudong, Shanghai 200120, China",
+    address_zh: "上海市浦东新区陆家嘴环路1000号恒生银行大厦15楼111单元",
+    mapKeyword: "上海市浦东新区陆家嘴环路1000号恒生银行大厦",
     website: "https://www.intralinks.com/",
     sources: [
       { label: "Intralinks · Company", url: "https://www.intralinks.com/company" },
